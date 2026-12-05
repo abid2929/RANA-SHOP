@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /RANA-SHOP/admin/
+Disallow: /admin/
+
+Sitemap: https://abid2929.github.io/RANA-SHOP/sitemap.xml
