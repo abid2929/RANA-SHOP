@@ -48,23 +48,43 @@
     const charts = RS.CATS.filter(c => SIZE_CHART[c.slug] && ps.some(p => p.cat === c.slug));
     const quality = ['৬০ বার ধোয়ার পরও প্রিন্ট ও রং অক্ষত থাকে', 'প্রিমিয়াম কোয়ালিটি ফেব্রিক, আরামদায়ক', 'মজবুত সেলাই ও টেকসই ফিনিশিং', 'স্টাইলিশ ও ট্রেন্ডি ফিটিং', 'হাতে পেয়ে টাকা দিন, ৭ দিনে সাইজ বদল'];
     const pick = {}; // key "id|size" -> qty
-    app.innerHTML = `<div class="kl">
-    <section class="kl-hero"><i class="pl a">+</i><i class="pl b">+</i><i class="pl c">+</i><i class="pl d">+</i>
-      <div class="kl-welcome">WELCOME<br>TO</div><img class="kl-mk" src="img/logo-mark.png" alt="">
-      <h1 class="kl-brand"><span style="--i:0">R</span><span style="--i:1">A</span><b style="--i:2">N</b><span style="--i:3">A</span><span style="--i:4">S</span><span style="--i:5">H</span><b style="--i:6">O</b><span style="--i:7">P</span></h1>
-      <div class="kl-sub"><span>CREATIVE LOOK</span><span>NEW SEASON '27</span></div>
-      <p class="kl-hint">জুম করতে ছবিতে ক্লিক করুন</p>
-      <div class="kl-tiles">${tiles.map((p, i) => `<figure class="t${i}"><img src="${esc(p.img)}" alt="${esc(p.name)} - Rana Shop" ${i > 1 ? 'loading="lazy"' : 'fetchpriority="high"'} decoding="async" width="300" height="400" data-zoom="${esc(p.img)}"><figcaption>${/overshirt|jacket/i.test(p.slug) ? 'JACKET' : esc((RS.cat(p.cat) || {}).name || '').toUpperCase()}</figcaption></figure>`).join('')}<div class="kl-rings"></div></div>
-      <a class="kl-btn big" href="#order" data-go>ORDER NOW</a>
-    </section>
-    <section class="kl-sec kl-q"><h2>গুণমান</h2><ul>${quality.map(q => `<li>${q}</li>`).join('')}</ul><a class="kl-btn sm" href="#order" data-go>অর্ডার করুন</a></section>
-    <section class="kl-sec"><div class="kl-det">${crops.map(([p, pos]) => `<div data-zoom="${esc(p.img)}" style="background-image:url('${esc(p.img)}');background-position:${pos};background-size:cover"><span>${esc(p.name)}</span></div>`).join('')}</div><p class="kl-hint sm">জুম করে দেখতে ছবিতে ক্লিক করুন</p></section>
-    ${reviews.length ? `<section class="kl-sec"><h2>কাস্টমার রিভিউ</h2><div class="kl-revs">${reviews.map(r => `<div><div class="who"><span>${esc((r[0] || 'C')[0])}</span><b>${esc(r[0] || 'Customer')}</b><small>${esc(r[2])}</small></div><p>“${esc(r[1])}”</p></div>`).join('')}</div></section>` : ''}
-    ${showTimer ? `<section class="kl-sec"><h2>অফারটি শেষ হতে বাকি</h2><div class="kl-timer"><div><b id="tD">0</b>দিন</div><div><b id="tH">0</b>ঘন্টা</div><div><b id="tM">0</b>মিনিট</div><div><b id="tS">0</b>সেকেন্ড</div></div></section>` : ''}
-    ${charts.length ? `<section class="kl-sec kl-chart"><h2 class="c">সাইজ চার্ট</h2><p class="c muted">আপনার সঠিক সাইজ নির্বাচন করুন · মাপ ইঞ্চিতে দেওয়া হয়েছে</p>
+    const heroP = [tiles[0], tiles[1], tiles[3] || tiles[2]].filter(Boolean);
+    const newIn = ps.slice(0, 8);
+    const catImg = c => (ps.find(x => x.cat === c.slug && x.landing) || ps.find(x => x.cat === c.slug) || {}).img || c.img;
+    const minP = c => { const l = ps.filter(x => x.cat === c.slug); return l.length ? Math.min(...l.map(now)) : 0; };
+    const arrow = '<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+    const feats = [[ICO.cash, 'ক্যাশ অন ডেলিভারি', 'পণ্য হাতে পেয়ে টাকা দিন'], [ICO.van, 'সারা দেশে ডেলিভারি', 'ঢাকায় ১-২ দিন, বাইরে ২-৪ দিন'], [ICO.ret, '৭ দিনে সাইজ বদল', 'মাপ না মিললে সহজে বদলান'], [ICO.q, 'প্রিমিয়াম কোয়ালিটি', 'বাছাই করা ফেব্রিক ও সেলাই']];
+    app.innerHTML = `<div class="kl nx">
+    <section class="nx-hero"><div class="wrap nx-hero-in">
+      <div class="nx-hero-txt">
+        <span class="nx-pill"><i></i>নতুন কালেকশন ২০২৭</span>
+        <h1>প্রতিদিনের স্টাইল,<br><em>নতুন করে।</em></h1>
+        <p class="en">Everyday menswear, made sharp.</p>
+        <p>শার্ট, প্যান্ট, টি-শার্ট আর জুতা। প্রিমিয়াম কোয়ালিটি, সঠিক দাম, আর পণ্য হাতে পেয়ে টাকা দেওয়ার সুবিধা।</p>
+        <div class="nx-cta"><a class="nx-btn" href="#order" data-go>এখনই অর্ডার করুন ${arrow}</a><a class="nx-btn ghost" href="#/shop">সব প্রোডাক্ট</a></div>
+        <ul class="nx-trust"><li><b>COD</b>সারা বাংলাদেশে</li><li><b>৭ দিন</b>সাইজ বদল</li><li><b>${ps.length}+</b>স্টাইল</li></ul>
+      </div>
+      <div class="nx-hero-art">${heroP.map((p, i) => `<a class="nx-h${i}" href="#/p/${esc(p.slug)}"><img src="${esc(p.img)}" alt="${esc(p.name)} - Rana Shop" ${i ? 'loading="lazy"' : 'fetchpriority="high"'} decoding="async"></a>`).join('')}
+        ${heroP[0] ? `<a class="nx-chip" href="#/p/${esc(heroP[0].slug)}"><img src="${esc(heroP[0].img)}" alt=""><span><small>${esc((RS.cat(heroP[0].cat) || {}).name || '')}</small><b>${esc(heroP[0].name)}</b><em>${money(now(heroP[0]))}</em></span></a>` : ''}
+      </div></div></section>
+    <div class="nx-marq" aria-hidden="true"><div>${Array(2).fill('<span>SHIRTS</span><i>✦</i><span>PANTS</span><i>✦</i><span>T-SHIRTS</span><i>✦</i><span>SHOES</span><i>✦</i><span>ক্যাশ অন ডেলিভারি</span><i>✦</i><span>৭ দিনে সাইজ বদল</span><i>✦</i>').join('')}</div></div>
+    <section class="nx-sec wrap"><div class="nx-head"><div><small>ক্যাটাগরি</small><h2>কী খুঁজছেন?</h2></div><a href="#/shop">সব দেখুন ${arrow}</a></div>
+      <div class="nx-cats">${RS.CATS.map(c => `<a class="nx-rv" href="#/c/${c.slug}"><img src="${esc(catImg(c))}" alt="${esc(c.name)}" loading="lazy"><span><b>${esc(c.name)}</b>${minP(c) ? `<small>${money(minP(c))} থেকে শুরু</small>` : ''}</span><i>${arrow}</i></a>`).join('')}</div></section>
+    <section class="nx-sec wrap"><div class="nx-head"><div><small>নতুন এসেছে</small><h2>এই সপ্তাহের পছন্দ</h2></div><a href="#/shop">সব দেখুন ${arrow}</a></div>
+      <div class="grid nx-grid">${newIn.map(card).join('')}</div></section>
+    <section class="nx-sec wrap"><div class="nx-promo nx-rv">
+      <div class="nx-promo-txt"><small>সীমিত সময়ের অফার</small><h2>৳৩,০০০+ অর্ডারে<br>ঢাকায় ফ্রি ডেলিভারি</h2>
+        ${showTimer ? `<div class="kl-timer nx-timer"><div><b id="tD">0</b>দিন</div><div><b id="tH">0</b>ঘন্টা</div><div><b id="tM">0</b>মিনিট</div><div><b id="tS">0</b>সেকেন্ড</div></div>` : '<p>প্রিয় স্টাইলগুলো এখনই বেছে নিন, স্টক সীমিত।</p>'}
+        <a class="nx-btn light" href="#order" data-go>অফার নিন ${arrow}</a></div>
+      <div class="nx-promo-img">${crops.slice(0, 2).map(([p]) => `<img src="${esc(p.img)}" alt="${esc(p.name)}" loading="lazy" data-zoom="${esc(p.img)}">`).join('')}</div></div></section>
+    <section class="nx-sec wrap"><div class="nx-feats">${feats.map(f => `<div class="nx-rv"><span>${f[0]}</span><b>${f[1]}</b><small>${f[2]}</small></div>`).join('')}</div></section>
+    <section class="nx-sec wrap nx-qual"><div class="nx-qual-img nx-rv">${tiles.slice(0, 2).map(p => `<img src="${esc(p.img)}" alt="" loading="lazy" data-zoom="${esc(p.img)}">`).join('')}</div>
+      <div><div class="nx-head"><div><small>কেন Rana Shop</small><h2>গুণমানে কোনো আপস নেই</h2></div></div><ul class="nx-list">${quality.map(q => `<li>${ICO.ok}${q}</li>`).join('')}</ul><a class="nx-btn" href="#order" data-go>অর্ডার করুন ${arrow}</a></div></section>
+    ${reviews.length ? `<section class="nx-sec wrap"><div class="nx-head"><div><small>রিভিউ</small><h2>কাস্টমাররা যা বলছেন</h2></div></div><div class="kl-revs nx-revs">${reviews.map(r => `<div class="nx-rv"><div class="stars">★★★★★</div><p>“${esc(r[1])}”</p><div class="who"><span>${esc((r[0] || 'C')[0])}</span><b>${esc(r[0] || 'Customer')}</b><small>${esc(r[2])}</small></div></div>`).join('')}</div></section>` : ''}
+    ${charts.length ? `<section class="nx-sec wrap kl-chart nx-chart"><div class="nx-head"><div><small>সাইজ গাইড</small><h2>সঠিক সাইজ বেছে নিন</h2></div></div><p class="muted">মাপ ইঞ্চিতে দেওয়া হয়েছে</p>
       <div class="kl-tabs">${charts.map((c, i) => `<button type="button" class="${i ? '' : 'on'}" data-tab="${c.slug}">${c.name}</button>`).join('')}</div>
-      ${charts.map((c, i) => `<table class="kl-tbl" data-t="${c.slug}" ${i ? 'hidden' : ''}>${SIZE_CHART[c.slug].map((r, k) => `<tr>${r.map(v => k ? `<td>${v}</td>` : `<th>${v}</th>`).join('')}</tr>`).join('')}</table>`).join('')}</section>` : ''}
-    <section class="kl-sec" id="order"><h2>অর্ডার করতে নিচের ফর্মটি পূরণ করুন, এবং সাইজ সিলেক্ট করুন</h2><p class="kl-how">প্রোডাক্টের ছবিতে বা সাইজে ক্লিক করলেই অর্ডারে যোগ হবে। একসাথে একাধিক প্রোডাক্টও নিতে পারবেন।</p>
+      <div class="nx-tblw">${charts.map((c, i) => `<table class="kl-tbl" data-t="${c.slug}" ${i ? 'hidden' : ''}>${SIZE_CHART[c.slug].map((r, k) => `<tr>${r.map(v => k ? `<td>${v}</td>` : `<th>${v}</th>`).join('')}</tr>`).join('')}</table>`).join('')}</div></section>` : ''}
+    <section class="kl-sec nx-order" id="order"><div class="wrap"><div class="nx-head"><div><small>দ্রুত অর্ডার</small><h2>প্রোডাক্ট ও সাইজ বেছে নিন, তারপর ফর্ম পূরণ করুন</h2></div></div><p class="kl-how">প্রোডাক্টের ছবিতে বা সাইজে ক্লিক করলেই অর্ডারে যোগ হবে। একসাথে একাধিক প্রোডাক্টও নিতে পারবেন।</p>
       <form class="kl-form" id="klForm" novalidate>
         <div class="kl-prods">${ps.map(p => { const so = p.soldOut || []; return `<div class="kl-pc" data-id="${p.id}"><div class="im"><img src="${esc(p.img)}" alt="" loading="lazy">${p.sale && p.sale < p.price ? `<em>-${Math.round((1 - p.sale / p.price) * 100)}%</em>` : ''}</div>
           <span class="ok">✓ সিলেক্ট হয়েছে</span><b>${esc(p.name)}</b><div class="pr">${p.sale && p.sale < p.price ? `<s>${money(p.price)}</s>` : ''}<span>${money(now(p))}</span></div><small>সাইজ নির্বাচন করুন</small>
@@ -82,11 +102,11 @@
             <p class="kl-err" id="klErr"></p>
             <button class="kl-btn block">অর্ডার কনফার্ম করুন</button></div>
         </div>
-      </form></section>
+      </form></div></section>
     </div>
     <div class="kl-lb" id="klLb" hidden><img alt=""><button type="button" aria-label="Close">×</button></div>`;
     // reveal sections and product cards as they scroll into view (one time)
-    const rvEls = app.querySelectorAll('.kl-sec, .kl-pc, .kl-det div, .kl-timer div');
+    const rvEls = app.querySelectorAll('.nx-rv, .kl-pc');
     if ('IntersectionObserver' in window) { const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('seen'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
       rvEls.forEach(el => { el.classList.add('rv-in'); io.observe(el); }); }
     // zoom lightbox
@@ -402,7 +422,7 @@
     const h = location.hash.replace(/^#\/?/, '').split('/');
     document.querySelector('.nav').classList.remove('open');
     document.querySelectorAll('.nav a').forEach(a => a.classList.toggle('on', a.getAttribute('href') === location.hash));
-    ({ '': landing, collection, shop: () => listing(), c: () => listing(h[1]), p: () => product(h[1]), cart, checkout, done: () => done(h[1]) }[h[0]] || landing)();
+    ({ '': landing, collection: () => listing(), shop: () => listing(), c: () => listing(h[1]), p: () => product(h[1]), cart, checkout, done: () => done(h[1]) }[h[0]] || landing)();
     seo(h); window.scrollTo(0, 0); updateCount();
   }
   window.addEventListener('hashchange', route); route();
