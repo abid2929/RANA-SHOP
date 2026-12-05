@@ -1,5 +1,203 @@
 window.SEED=[
  {
+  "id": 48,
+  "name": "Circle Logo Tee",
+  "slug": "circle-logo-tee",
+  "desc": "Black cotton tee with a small chest print.",
+  "price": 990,
+  "cat": "t-shirts",
+  "img": "img/x/p-logo-tee.webp",
+  "sizes": [
+   "S",
+   "M",
+   "L",
+   "XL",
+   "XXL"
+  ],
+  "colors": [
+   [
+    "Black",
+    "#111111"
+   ]
+  ],
+  "isNew": 1,
+  "added6": 1
+ },
+ {
+  "id": 47,
+  "name": "AirFlex Knit Runner",
+  "slug": "airflex-knit-runner",
+  "desc": "Lightweight knit runner with a cushioned sole for all-day comfort.",
+  "price": 3690,
+  "cat": "shoes",
+  "img": "img/x/p-runner.webp",
+  "sizes": [
+   "39",
+   "40",
+   "41",
+   "42",
+   "43",
+   "44"
+  ],
+  "colors": [
+   [
+    "Charcoal",
+    "#3a3a3a"
+   ]
+  ],
+  "isNew": 1,
+  "added6": 1,
+  "sale": 3190
+ },
+ {
+  "id": 46,
+  "name": "Slim Khaki Chinos",
+  "slug": "slim-khaki-chinos",
+  "desc": "Stretch cotton chinos with a slim tapered leg.",
+  "price": 2190,
+  "cat": "pants",
+  "img": "img/x/p-khaki-chino.webp",
+  "sizes": [
+   "28",
+   "30",
+   "32",
+   "34",
+   "36"
+  ],
+  "colors": [
+   [
+    "Khaki",
+    "#b49b72"
+   ]
+  ],
+  "isNew": 1,
+  "added6": 1,
+  "sale": 1890
+ },
+ {
+  "id": 45,
+  "name": "Contrast Ringer Tee",
+  "slug": "contrast-ringer-tee",
+  "desc": "Black tee with contrast ringer stitching. Relaxed fit.",
+  "price": 1190,
+  "cat": "t-shirts",
+  "img": "img/x/p-ringer-tee.webp",
+  "sizes": [
+   "S",
+   "M",
+   "L",
+   "XL",
+   "XXL"
+  ],
+  "colors": [
+   [
+    "Black",
+    "#151515"
+   ]
+  ],
+  "isNew": 1,
+  "added6": 1
+ },
+ {
+  "id": 44,
+  "name": "Printed Chambray Shirt",
+  "slug": "printed-chambray-shirt",
+  "desc": "Light chambray shirt with a fine micro print. Breathable and easy to wear.",
+  "price": 1890,
+  "cat": "shirts",
+  "img": "img/x/p-chambray.webp",
+  "sizes": [
+   "S",
+   "M",
+   "L",
+   "XL",
+   "XXL"
+  ],
+  "colors": [
+   [
+    "Chambray Blue",
+    "#5d7fa3"
+   ]
+  ],
+  "isNew": 1,
+  "added6": 1,
+  "sale": 1590
+ },
+ {
+  "id": 43,
+  "name": "Dark Indigo Straight Jeans",
+  "slug": "dark-indigo-straight-jeans",
+  "desc": "Straight-leg rigid denim in deep indigo with a clean wash.",
+  "price": 2690,
+  "cat": "pants",
+  "img": "img/x/p-indigo-jeans.webp",
+  "sizes": [
+   "28",
+   "30",
+   "32",
+   "34",
+   "36"
+  ],
+  "colors": [
+   [
+    "Indigo",
+    "#1f2a44"
+   ]
+  ],
+  "isNew": 1,
+  "added6": 1,
+  "sale": 2290
+ },
+ {
+  "id": 42,
+  "name": "Heavyweight Black Tee",
+  "slug": "heavyweight-black-tee",
+  "desc": "Thick 220 GSM cotton tee with a boxy, modern fit.",
+  "price": 1090,
+  "cat": "t-shirts",
+  "img": "img/x/p-black-tee.webp",
+  "sizes": [
+   "S",
+   "M",
+   "L",
+   "XL",
+   "XXL"
+  ],
+  "colors": [
+   [
+    "Black",
+    "#111111"
+   ]
+  ],
+  "isNew": 1,
+  "added6": 1
+ },
+ {
+  "id": 41,
+  "name": "Essential White Crew Tee",
+  "slug": "essential-white-crew-tee",
+  "desc": "Soft 180 GSM cotton crew neck in clean white. The everyday base layer.",
+  "price": 890,
+  "cat": "t-shirts",
+  "img": "img/x/p-white-tee.webp",
+  "sizes": [
+   "S",
+   "M",
+   "L",
+   "XL",
+   "XXL"
+  ],
+  "colors": [
+   [
+    "White",
+    "#f4f4f4"
+   ]
+  ],
+  "isNew": 1,
+  "added6": 1,
+  "sale": 750
+ },
+ {
   "id": 25,
   "name": "Light Blue Cargo Jeans",
   "slug": "light-blue-cargo-jeans",
@@ -47,7 +245,8 @@ window.SEED=[
    ]
   ]
  },
- {"landing": 1, 
+ {
+  "landing": 1,
   "id": 21,
   "name": "Zip-Front Denim Shirt",
   "slug": "zip-front-denim-shirt",

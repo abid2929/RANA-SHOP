@@ -13,6 +13,8 @@ window.RS = (function () {
   function products() {
     const saved = ls.get('rs_products', null);
     if (!saved) return window.SEED.map(p => ({ ...p }));
+    // Dec 2026: add the new catalogue products once to lists saved before they existed
+    if (!ls.get('rs_seed6', 0)) { const add = window.SEED.filter(x => x.added6 && !saved.some(y => y.id === x.id)); if (add.length) saved.unshift(...add.map(x => ({ ...x }))); ls.set('rs_seed6', 1); ls.set('rs_products', saved); }
     // older saved lists pointed at drawings that were replaced by photos
     if (!saved.some(p => 'landing' in p)) { const l = window.SEED.find(x => x.landing); const t = l && saved.find(x => x.id === l.id); if (t) t.landing = 1; }
     return saved.filter(p => p.slug !== 'iridescent-high-top-sneaker' && !(/^img\/(s\d+\.webp|p\d+-0\.svg)$/.test(p.img) && p.img !== 'img/s13.webp' && !window.SEED.some(x => x.id === p.id))).map(p => { const s = window.SEED.find(x => x.id === p.id); return s && /^img\/(p\d+-0\.svg|s\d+\.webp)$/.test(p.img) && p.img !== s.img ? { ...p, img: s.img, name: s.name, slug: s.slug } : p; });
