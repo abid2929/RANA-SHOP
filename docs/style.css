@@ -922,3 +922,8 @@ header.x-hdr{background:#fff;-webkit-backdrop-filter:none;backdrop-filter:none;b
 @media(max-width:760px){.x-hero-foot{display:none}.x-hero-txt{bottom:36px}}
 @media(max-width:1000px){.nx-grid>a:nth-child(n+9){display:none}}
 @media(min-width:1400px){.grid{grid-template-columns:repeat(5,1fr)}}
+/* v7.1 English storefront: Latin fonts first, Bangla fallback for order-form words */
+:root{--bn:'Poppins','Anek Bangla',sans-serif}
+.nx-head h2,.nx-promo-txt h2,.nx-ft-top h3,.x-hero p,.nx-feats b{font-family:'Sora','Anek Bangla',sans-serif;letter-spacing:-.01em}
+.nx-head h2{font-weight:700}
+.nx-btn{font-family:'Sora','Anek Bangla',sans-serif;font-size:.92rem}

@@ -46,14 +46,14 @@
     const end = RS.SHOP.offerEnd ? new Date(RS.SHOP.offerEnd) : null;
     const showTimer = end && end > new Date();
     const charts = RS.CATS.filter(c => SIZE_CHART[c.slug] && ps.some(p => p.cat === c.slug));
-    const quality = ['৬০ বার ধোয়ার পরও প্রিন্ট ও রং অক্ষত থাকে', 'প্রিমিয়াম কোয়ালিটি ফেব্রিক, আরামদায়ক', 'মজবুত সেলাই ও টেকসই ফিনিশিং', 'স্টাইলিশ ও ট্রেন্ডি ফিটিং', 'হাতে পেয়ে টাকা দিন, ৭ দিনে সাইজ বদল'];
+    const quality = ['Print and colour stay sharp after 60 washes', 'Premium, comfortable fabric', 'Strong stitching and lasting finish', 'Stylish, modern fit', 'Pay on delivery, 7-day size exchange'];
     const pick = {}; // key "id|size" -> qty
     const heroP = [['img/x/hero-leather.webp', 'shirts'], ['img/x/hero-street.webp', 'pants'], ['img/x/hero-tee.webp', 't-shirts'], ['img/x/hero-blazer.webp', 'shirts']].map(([img, c]) => ({ img, name: (RS.cat(c) || {}).name || 'Rana Shop', slug: null, cat: c }));
     const newIn = ps.slice(0, 10);
     const CATIMG = { pants: 'img/x/cat-pants.webp', 't-shirts': 'img/x/cat-tees.webp' }; const catImg = c => CATIMG[c.slug] || (ps.find(x => x.cat === c.slug && x.landing) || ps.find(x => x.cat === c.slug) || {}).img || c.img;
     const minP = c => { const l = ps.filter(x => x.cat === c.slug); return l.length ? Math.min(...l.map(now)) : 0; };
     const arrow = '<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
-    const feats = [[ICO.cash, 'ক্যাশ অন ডেলিভারি', 'পণ্য হাতে পেয়ে টাকা দিন'], [ICO.van, 'সারা দেশে ডেলিভারি', 'ঢাকায় ১-২ দিন, বাইরে ২-৪ দিন'], [ICO.ret, '৭ দিনে সাইজ বদল', 'মাপ না মিললে সহজে বদলান'], [ICO.q, 'প্রিমিয়াম কোয়ালিটি', 'বাছাই করা ফেব্রিক ও সেলাই']];
+    const feats = [[ICO.cash, 'Cash on Delivery', 'Pay when you receive'], [ICO.van, 'Nationwide delivery', 'Dhaka 1-2 days, outside 2-4 days'], [ICO.ret, '7-day size exchange', 'Easy swap if the size is wrong'], [ICO.q, 'Premium quality', 'Hand-picked fabric and stitching']];
     app.innerHTML = `<div class="kl nx">
     <section class="x-hero">
       <div class="x-hero-imgs">${heroP.map((p, i) => `<a href="#/c/${esc(p.cat)}" class="x-hi${i}"><img src="${esc(p.img)}" alt="${esc(p.name)} - Rana Shop" ${i ? '' : 'fetchpriority="high"'} decoding="async"></a>`).join('')}</div>
@@ -61,46 +61,46 @@
       <div class="x-hero-txt">
         <span class="x-kicker">NEW SEASON · 2027 COLLECTION</span>
         <h1><span>RANA</span><span>SHOP</span></h1>
-        <p>প্রতিদিনের স্টাইল, নতুন করে। শার্ট, প্যান্ট, টি-শার্ট আর জুতা, পণ্য হাতে পেয়ে টাকা দিন।</p>
-        <div class="x-cta"><a class="nx-btn light" href="#order" data-go>এখনই অর্ডার করুন ${arrow}</a><a class="nx-btn line" href="#/shop">Shop collection</a></div>
+        <p>Everyday menswear, made sharp. Shirts, pants, tees and shoes. Pay when you receive.</p>
+        <div class="x-cta"><a class="nx-btn light" href="#order" data-go>Order now ${arrow}</a><a class="nx-btn line" href="#/shop">Shop collection</a></div>
       </div>
       <div class="x-hero-foot"><span>Cash on Delivery</span><span>7-day exchange</span><span>Nationwide delivery</span></div>
     </section>
-    <div class="nx-marq" aria-hidden="true"><div>${Array(2).fill('<span>SHIRTS</span><i>✦</i><span>PANTS</span><i>✦</i><span>T-SHIRTS</span><i>✦</i><span>SHOES</span><i>✦</i><span>ক্যাশ অন ডেলিভারি</span><i>✦</i><span>৭ দিনে সাইজ বদল</span><i>✦</i>').join('')}</div></div>
-    <section class="nx-sec"><div class="nx-head wrap"><div><small>SHOP BY CATEGORY</small><h2>কী খুঁজছেন?</h2></div><a href="#/shop">সব দেখুন ${arrow}</a></div>
-      <div class="nx-cats x-full">${RS.CATS.map(c => `<a class="nx-rv" href="#/c/${c.slug}"><img src="${esc(catImg(c))}" alt="${esc(c.name)}" loading="lazy"><span><b>${esc(c.name)}</b>${minP(c) ? `<small>${money(minP(c))} থেকে শুরু</small>` : ''}</span><i>${arrow}</i></a>`).join('')}</div></section>
-    <section class="nx-sec wrap"><div class="nx-head"><div><small>NEW ARRIVALS</small><h2>এই সপ্তাহের পছন্দ</h2></div><a href="#/shop">সব দেখুন ${arrow}</a></div>
+    <div class="nx-marq" aria-hidden="true"><div>${Array(2).fill('<span>SHIRTS</span><i>✦</i><span>PANTS</span><i>✦</i><span>T-SHIRTS</span><i>✦</i><span>SHOES</span><i>✦</i><span>Cash on Delivery</span><i>✦</i><span>7-day size exchange</span><i>✦</i>').join('')}</div></div>
+    <section class="nx-sec"><div class="nx-head wrap"><div><small>SHOP BY CATEGORY</small><h2>What are you looking for?</h2></div><a href="#/shop">View all ${arrow}</a></div>
+      <div class="nx-cats x-full">${RS.CATS.map(c => `<a class="nx-rv" href="#/c/${c.slug}"><img src="${esc(catImg(c))}" alt="${esc(c.name)}" loading="lazy"><span><b>${esc(c.name)}</b>${minP(c) ? `<small>${money(minP(c))} onwards</small>` : ''}</span><i>${arrow}</i></a>`).join('')}</div></section>
+    <section class="nx-sec wrap"><div class="nx-head"><div><small>NEW ARRIVALS</small><h2>This week’s picks</h2></div><a href="#/shop">View all ${arrow}</a></div>
       <div class="grid nx-grid">${newIn.map(card).join('')}</div></section>
-    <section class="nx-sec x-edits x-full">${[['pants', 'THE DENIM EDIT', 'জিন্স ও প্যান্ট, প্রতিদিনের জন্য', '#/c/pants'], ['t-shirts', 'STREET ESSENTIALS', 'টি-শার্ট আর পোলো, নতুন ড্রপ', '#/c/t-shirts']].map(([c, t, d, h]) => { const x = ps.filter(q => q.cat === c); const im = c === 'pants' ? 'img/x/edit-denim.webp' : 'img/x/edit-street.webp'; return `<a class="x-edit nx-rv" href="${h}"><img src="${esc(im)}" alt="${t}" loading="lazy"><span><small>${x.length} styles</small><b>${t}</b><em>${d}</em><i>Shop now ${arrow}</i></span></a>`; }).join('')}</section>
+    <section class="nx-sec x-edits x-full">${[['pants', 'THE DENIM EDIT', 'Jeans and pants for every day', '#/c/pants'], ['t-shirts', 'STREET ESSENTIALS', 'Tees and polos, new drop', '#/c/t-shirts']].map(([c, t, d, h]) => { const x = ps.filter(q => q.cat === c); const im = c === 'pants' ? 'img/x/edit-denim.webp' : 'img/x/edit-street.webp'; return `<a class="x-edit nx-rv" href="${h}"><img src="${esc(im)}" alt="${t}" loading="lazy"><span><small>${x.length} styles</small><b>${t}</b><em>${d}</em><i>Shop now ${arrow}</i></span></a>`; }).join('')}</section>
     <section class="nx-sec"><div class="nx-promo x-full nx-rv">
-      <div class="nx-promo-txt"><small>সীমিত সময়ের অফার</small><h2>৳৩,০০০+ অর্ডারে<br>ঢাকায় ফ্রি ডেলিভারি</h2>
-        ${showTimer ? `<div class="kl-timer nx-timer"><div><b id="tD">0</b>দিন</div><div><b id="tH">0</b>ঘন্টা</div><div><b id="tM">0</b>মিনিট</div><div><b id="tS">0</b>সেকেন্ড</div></div>` : '<p>প্রিয় স্টাইলগুলো এখনই বেছে নিন, স্টক সীমিত।</p>'}
-        <a class="nx-btn light" href="#order" data-go>অফার নিন ${arrow}</a></div>
+      <div class="nx-promo-txt"><small>LIMITED-TIME OFFER</small><h2>Orders over ৳3,000 get<br>free delivery in Dhaka</h2>
+        ${showTimer ? `<div class="kl-timer nx-timer"><div><b id="tD">0</b>Days</div><div><b id="tH">0</b>Hours</div><div><b id="tM">0</b>Mins</div><div><b id="tS">0</b>Secs</div></div>` : '<p>Pick your favourites now. Stock is limited.</p>'}
+        <a class="nx-btn light" href="#order" data-go>Grab the offer ${arrow}</a></div>
       <div class="nx-promo-img">${['img/x/hero-leather.webp', 'img/x/hero-tee.webp'].map(im => `<img src="${im}" alt="Rana Shop" loading="lazy" data-zoom="${im}">`).join('')}</div></div></section>
     <section class="nx-sec wrap"><div class="nx-feats">${feats.map(f => `<div class="nx-rv"><span>${f[0]}</span><b>${f[1]}</b><small>${f[2]}</small></div>`).join('')}</div></section>
     <section class="nx-sec wrap nx-qual"><div class="nx-qual-img nx-rv">${['img/x/q-blazer.webp', 'img/x/hero-street.webp'].map(im => `<img src="${im}" alt="" loading="lazy" data-zoom="${im}">`).join('')}</div>
-      <div><div class="nx-head"><div><small>WHY RANA SHOP</small><h2>গুণমানে কোনো আপস নেই</h2></div></div><ul class="nx-list">${quality.map(q => `<li>${ICO.ok}${q}</li>`).join('')}</ul><a class="nx-btn" href="#order" data-go>অর্ডার করুন ${arrow}</a></div></section>
-    ${reviews.length ? `<section class="nx-sec wrap"><div class="nx-head"><div><small>রিভিউ</small><h2>কাস্টমাররা যা বলছেন</h2></div></div><div class="kl-revs nx-revs">${reviews.map(r => `<div class="nx-rv"><div class="stars">★★★★★</div><p>“${esc(r[1])}”</p><div class="who"><span>${esc((r[0] || 'C')[0])}</span><b>${esc(r[0] || 'Customer')}</b><small>${esc(r[2])}</small></div></div>`).join('')}</div></section>` : ''}
-    ${charts.length ? `<section class="nx-sec wrap kl-chart nx-chart"><div class="nx-head"><div><small>সাইজ গাইড</small><h2>সঠিক সাইজ বেছে নিন</h2></div></div><p class="muted">মাপ ইঞ্চিতে দেওয়া হয়েছে</p>
+      <div><div class="nx-head"><div><small>WHY RANA SHOP</small><h2>No compromise on quality</h2></div></div><ul class="nx-list">${quality.map(q => `<li>${ICO.ok}${q}</li>`).join('')}</ul><a class="nx-btn" href="#order" data-go>Order now ${arrow}</a></div></section>
+    ${reviews.length ? `<section class="nx-sec wrap"><div class="nx-head"><div><small>REVIEWS</small><h2>What customers say</h2></div></div><div class="kl-revs nx-revs">${reviews.map(r => `<div class="nx-rv"><div class="stars">★★★★★</div><p>“${esc(r[1])}”</p><div class="who"><span>${esc((r[0] || 'C')[0])}</span><b>${esc(r[0] || 'Customer')}</b><small>${esc(r[2])}</small></div></div>`).join('')}</div></section>` : ''}
+    ${charts.length ? `<section class="nx-sec wrap kl-chart nx-chart"><div class="nx-head"><div><small>SIZE GUIDE</small><h2>Find your size</h2></div></div><p class="muted">All measurements in inches</p>
       <div class="kl-tabs">${charts.map((c, i) => `<button type="button" class="${i ? '' : 'on'}" data-tab="${c.slug}">${c.name}</button>`).join('')}</div>
       <div class="nx-tblw">${charts.map((c, i) => `<table class="kl-tbl" data-t="${c.slug}" ${i ? 'hidden' : ''}>${SIZE_CHART[c.slug].map((r, k) => `<tr>${r.map(v => k ? `<td>${v}</td>` : `<th>${v}</th>`).join('')}</tr>`).join('')}</table>`).join('')}</div></section>` : ''}
-    <section class="kl-sec nx-order" id="order"><div class="wrap"><div class="nx-head"><div><small>দ্রুত অর্ডার</small><h2>প্রোডাক্ট ও সাইজ বেছে নিন, তারপর ফর্ম পূরণ করুন</h2></div></div><p class="kl-how">প্রোডাক্টের ছবিতে বা সাইজে ক্লিক করলেই অর্ডারে যোগ হবে। একসাথে একাধিক প্রোডাক্টও নিতে পারবেন।</p>
+    <section class="kl-sec nx-order" id="order"><div class="wrap"><div class="nx-head"><div><small>QUICK ORDER</small><h2>Pick your products and sizes, then fill in the form</h2></div></div><p class="kl-how">Tap a product photo or size to add it to your order. You can order several products at once.</p>
       <form class="kl-form" id="klForm" novalidate>
         <div class="kl-prods">${ps.map(p => { const so = p.soldOut || []; return `<div class="kl-pc" data-id="${p.id}"><div class="im"><img src="${esc(p.img)}" alt="" loading="lazy">${p.sale && p.sale < p.price ? `<em>-${Math.round((1 - p.sale / p.price) * 100)}%</em>` : ''}</div>
-          <span class="ok">✓ সিলেক্ট হয়েছে</span><b>${esc(p.name)}</b><div class="pr">${p.sale && p.sale < p.price ? `<s>${money(p.price)}</s>` : ''}<span>${money(now(p))}</span></div><small>সাইজ নির্বাচন করুন</small>
+          <span class="ok">✓ Selected</span><b>${esc(p.name)}</b><div class="pr">${p.sale && p.sale < p.price ? `<s>${money(p.price)}</s>` : ''}<span>${money(now(p))}</span></div><small>Select size</small>
           <div class="sz">${(p.sizes && p.sizes.length ? p.sizes : ['Free']).map(s => so.includes(s) ? `<button type="button" disabled>${esc(s)}</button>` : `<button type="button" data-s="${esc(s)}">${esc(s)}</button>`).join('')}</div></div>`; }).join('')}</div>
         <div class="kl-bill">
-          <div class="kl-in"><label>আপনার নাম <i>*</i><input name="name" placeholder="এখানে নাম লিখুন"></label>
-            <label>সম্পূর্ণ ঠিকানা <i>*</i><input name="address" placeholder="বাসা, রোড, এলাকা, জেলা"></label>
-            <label>মোবাইল নাম্বার <i>*</i><input name="phone" inputmode="tel" placeholder="01XXXXXXXXX"></label>
-            <label>নোট (ঐচ্ছিক)<input name="note" placeholder="কিছু বলার থাকলে লিখুন"></label></div>
+          <div class="kl-in"><label>Your name <i>*</i><input name="name" placeholder="Your full name"></label>
+            <label>Full address <i>*</i><input name="address" placeholder="House, road, area, district"></label>
+            <label>Mobile number <i>*</i><input name="phone" inputmode="tel" placeholder="01XXXXXXXXX"></label>
+            <label>Note (optional)<input name="note" placeholder="Anything we should know?"></label></div>
           <div class="kl-sum"><h3>YOUR ORDER</h3><div id="klLines"></div>
             <div class="row"><span>Subtotal</span><span id="klSub">৳0</span></div>
-            <div class="row ship"><span>Shipment</span><span><label><input type="radio" name="zone" value="inside" checked> ঢাকার ভিতরে: ৳70</label><label><input type="radio" name="zone" value="outside"> ঢাকার বাইরে: ৳130</label></span></div>
+            <div class="row ship"><span>Shipment</span><span><label><input type="radio" name="zone" value="inside" checked> Inside Dhaka: ৳70</label><label><input type="radio" name="zone" value="outside"> Outside Dhaka: ৳130</label></span></div>
             <div class="row tot"><span>Total</span><b id="klTot">৳0</b></div>
-            <div class="kl-cod">পণ্য হাতে পেয়ে টাকা দিবেন (Cash on Delivery)</div>
+            <div class="kl-cod">পণ্য হাতে পেয়ে টাকা দিন (Cash on Delivery)</div>
             <p class="kl-err" id="klErr"></p>
-            <button class="kl-btn block">অর্ডার কনফার্ম করুন</button></div>
+            <button class="kl-btn block">Confirm order · অর্ডার কনফার্ম</button></div>
         </div>
       </form></div></section>
     </div>
@@ -123,7 +123,7 @@
     const draw = () => {
       const ls = Object.entries(pick).map(([k, q]) => { const [id, size] = k.split('|'); const p = ps.find(x => x.id === +id); return { k, p, size, q }; }).filter(l => l.p);
       const sub = ls.reduce((a, l) => a + now(l.p) * l.q, 0); const ship = !ls.length ? 0 : zone() === 'inside' ? (sub >= 3000 ? 0 : 70) : 130;
-      document.getElementById('klLines').innerHTML = ls.length ? ls.map(l => `<div class="ln"><img src="${esc(l.p.img)}" alt=""><span>${esc(l.p.name)}${l.size !== 'Free' ? ' - ' + esc(l.size) : ''}</span><div class="q"><button type="button" data-k="${l.k}" data-d="-1">−</button>${l.q}<button type="button" data-k="${l.k}" data-d="1">+</button></div><b>${money(now(l.p) * l.q)}</b></div>`).join('') : '<p class="muted">উপরের প্রোডাক্ট থেকে সাইজ সিলেক্ট করুন</p>';
+      document.getElementById('klLines').innerHTML = ls.length ? ls.map(l => `<div class="ln"><img src="${esc(l.p.img)}" alt=""><span>${esc(l.p.name)}${l.size !== 'Free' ? ' - ' + esc(l.size) : ''}</span><div class="q"><button type="button" data-k="${l.k}" data-d="-1">−</button>${l.q}<button type="button" data-k="${l.k}" data-d="1">+</button></div><b>${money(now(l.p) * l.q)}</b></div>`).join('') : '<p class="muted">Select a size from the products above</p>';
       document.getElementById('klSub').textContent = money(sub); document.getElementById('klTot').textContent = money(sub + ship);
       app.querySelectorAll('.kl-pc').forEach(c => { let any = false; c.querySelectorAll('.sz button[data-s]').forEach(b => { const on = !!pick[c.dataset.id + '|' + b.dataset.s]; b.classList.toggle('on', on); any = any || on; }); c.classList.toggle('on', any); });
       app.querySelectorAll('#klLines [data-k]').forEach(b => b.onclick = () => { const k = b.dataset.k; pick[k] = (pick[k] || 0) + +b.dataset.d; if (pick[k] <= 0) delete pick[k]; draw(); });
@@ -132,14 +132,14 @@
     // tapping the photo or name picks the first available size (tap again to remove)
     app.querySelectorAll('.kl-pc').forEach(c => c.onclick = e => { if (e.target.closest('.sz')) return;
       const keys = Object.keys(pick).filter(k => k.startsWith(c.dataset.id + '|'));
-      if (keys.length) keys.forEach(k => delete pick[k]); else { const b = c.querySelector('.sz button[data-s]'); if (b) pick[c.dataset.id + '|' + b.dataset.s] = 1; else toast('এই প্রোডাক্টের স্টক শেষ'); }
-      draw(); if (!keys.length) toast('অর্ডারে যোগ হয়েছে, চাইলে সাইজ বদলান'); });
+      if (keys.length) keys.forEach(k => delete pick[k]); else { const b = c.querySelector('.sz button[data-s]'); if (b) pick[c.dataset.id + '|' + b.dataset.s] = 1; else toast('This product is out of stock'); }
+      draw(); if (!keys.length) toast('Added to your order. Change the size if needed'); });
     app.querySelectorAll('.kl-pc .sz button[data-s]').forEach(b => b.onclick = () => { const k = b.closest('.kl-pc').dataset.id + '|' + b.dataset.s; if (pick[k]) delete pick[k]; else pick[k] = 1; draw(); });
     form.querySelectorAll('input[name=zone]').forEach(r => r.onchange = draw);
     draw();
     form.onsubmit = e => {
       e.preventDefault(); const f = new FormData(form); const v = k => String(f.get(k) || '').trim(); const t = draw(); const err = document.getElementById('klErr');
-      const bad = !t.ls.length ? ['', 'অন্তত একটা প্রোডাক্টের সাইজ সিলেক্ট করুন'] : !v('name') ? ['name', 'আপনার নাম লিখুন'] : !v('address') ? ['address', 'সম্পূর্ণ ঠিকানা লিখুন'] : !/^(\+?88)?01[3-9]\d{8}$/.test(v('phone').replace(/[\s-]/g, '')) ? ['phone', 'সঠিক মোবাইল নম্বর লিখুন (01XXXXXXXXX)'] : null;
+      const bad = !t.ls.length ? ['', 'Please select a size for at least one product'] : !v('name') ? ['name', 'Enter your name'] : !v('address') ? ['address', 'Enter your full address'] : !/^(\+?88)?01[3-9]\d{8}$/.test(v('phone').replace(/[\s-]/g, '')) ? ['phone', 'Enter a valid mobile number (01XXXXXXXXX)'] : null;
       if (bad) { err.textContent = bad[1]; if (bad[0]) form.querySelector(`[name=${bad[0]}]`).focus(); else app.querySelector('.kl-prods').scrollIntoView({ behavior: 'smooth' }); return; }
       err.textContent = ''; const orders = RS.orders(); const no = 'RS' + (1001 + orders.length);
       orders.unshift({ no, date: new Date().toISOString(), name: v('name'), email: '', phone: v('phone'), address: v('address'), zone: zone(), note: v('note'), pay: 'Cash on Delivery', status: 'Pending',
@@ -193,10 +193,10 @@
     shoes: [['Size (EU)', 'UK', 'Foot length (cm)'], ['40', '6', '25.5'], ['41', '7', '26'], ['42', '8', '26.5'], ['43', '9', '27.5'], ['44', '10', '28']],
   };
   const INFO = {
-    shirts: { feats: ['প্রিমিয়াম কোয়ালিটি ফ্যাব্রিক', 'আরামদায়ক ও বাতাস চলাচল করে', 'রং সহজে ওঠে না', 'মজবুত সেলাই', 'রেগুলার ফিট', 'অফিস ও ক্যাজুয়াল দুটোতেই মানানসই'], fabric: [['Fabric', '100% Cotton'], ['GSM', '140-160'], ['Fabric type', 'Woven'], ['Fit type', 'Regular fit']] },
-    pants: { feats: ['প্রিমিয়াম কোয়ালিটি ফ্যাব্রিক', 'টেকসই ও দীর্ঘস্থায়ী', 'রং সহজে ওঠে না', 'মজবুত সেলাই', 'আরামদায়ক ফিট', 'সব ঋতুতে পরার উপযোগী'], fabric: [['Fabric', '98% Cotton, 2% Spandex'], ['Weight', '12 oz'], ['Fabric type', 'Denim / Twill'], ['Fit type', 'Relaxed fit']] },
-    't-shirts': { feats: ['প্রিমিয়াম কোয়ালিটি ফ্যাব্রিক', 'নরম, আরামদায়ক ও বাতাস চলাচল করে', '৬০ ওয়াশেও প্রিন্ট নষ্ট হয় না', 'মজবুত সেলাই', 'ওভারসাইজ / রেগুলার ফিট', 'স্টাইলিশ ও ট্রেন্ডি লুক'], fabric: [['Fabric', '100% Cotton'], ['GSM', '180-220'], ['Fabric type', 'Single jersey'], ['Fit type', 'Oversized fit']] },
-    shoes: { feats: ['প্রিমিয়াম লেদার', 'নরম ও আরামদায়ক সোল', 'হালকা ওজন', 'মজবুত সেলাই', 'পিছলে যায় না', 'সব পোশাকের সাথে মানানসই'], fabric: [['Upper', 'PU Leather'], ['Sole', 'Rubber'], ['Lining', 'Soft mesh'], ['Closure', 'Lace-up']] },
+    shirts: { feats: ['Premium quality fabric', 'Comfortable and breathable', 'Colour stays fast', 'Strong stitching', 'Regular fit', 'Works for office and casual'], fabric: [['Fabric', '100% Cotton'], ['GSM', '140-160'], ['Fabric type', 'Woven'], ['Fit type', 'Regular fit']] },
+    pants: { feats: ['Premium quality fabric', 'Durable and long-lasting', 'Colour stays fast', 'Strong stitching', 'Comfortable fit', 'Good for every season'], fabric: [['Fabric', '98% Cotton, 2% Spandex'], ['Weight', '12 oz'], ['Fabric type', 'Denim / Twill'], ['Fit type', 'Relaxed fit']] },
+    't-shirts': { feats: ['Premium quality fabric', 'Soft, comfortable and breathable', 'Print lasts 60+ washes', 'Strong stitching', 'Oversized / regular fit', 'Stylish, modern look'], fabric: [['Fabric', '100% Cotton'], ['GSM', '180-220'], ['Fabric type', 'Single jersey'], ['Fit type', 'Oversized fit']] },
+    shoes: { feats: ['Premium leather', 'Soft, comfortable sole', 'Lightweight', 'Strong stitching', 'Non-slip grip', 'Goes with every outfit'], fabric: [['Upper', 'PU Leather'], ['Sole', 'Rubber'], ['Lining', 'Soft mesh'], ['Closure', 'Lace-up']] },
   };
   const ICO = {
     q: '<svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/></svg>',
@@ -238,54 +238,54 @@
         <div class="lp-gal ${imgs.length > 1 ? 'has-th' : ''}">${p.isNew || isHome ? '<span class="lp-badge">New arrival</span>' : ''}<div class="main-img zoom" id="zoomBox"><img id="mainImg" src="${esc(imgs[0])}" alt="${esc(p.name)}">
           ${imgs.length > 1 ? '<button type="button" class="arw l" data-d="-1">‹</button><button type="button" class="arw r" data-d="1">›</button>' : ''}${off ? `<span class="lp-off">-${off}%</span>` : ''}</div>
           ${imgs.length > 1 ? `<div class="lp-thumbs">${imgs.map((s, i) => `<button type="button" class="${i ? '' : 'on'}" data-i="${i}"><img src="${esc(s)}" alt=""></button>`).join('')}</div>` : ''}</div>
-        <div class="lp-trust"><div>${ICO.q}<p><b>Premium Quality</b>১০০% বাছাই করা কোয়ালিটি</p></div><div>${ICO.ok}<p><b>Soft & Comfortable</b>সারাদিন আরাম</p></div><div>${ICO.tag}<p><b>Perfect Stitching</b>টেকসই ও মজবুত</p></div></div>
-        <div class="lp-block"><h3 class="lp-h">Description <small>বিবরণ</small></h3><p class="lp-desc">${esc(p.desc)}</p></div>
+        <div class="lp-trust"><div>${ICO.q}<p><b>Premium Quality</b>100% checked quality</p></div><div>${ICO.ok}<p><b>Soft & Comfortable</b>All-day comfort</p></div><div>${ICO.tag}<p><b>Perfect Stitching</b>Strong and durable</p></div></div>
+        <div class="lp-block"><h3 class="lp-h">Description <small>Details</small></h3><p class="lp-desc">${esc(p.desc)}</p></div>
         <div class="lp-block lp-two">
-          <div><h3 class="lp-h">Key features <small>বৈশিষ্ট্য</small></h3><ul class="lp-feats">${feats.map(f => `<li>${ICO.ok}${esc(f)}</li>`).join('')}</ul></div>
+          <div><h3 class="lp-h">Key features <small>Highlights</small></h3><ul class="lp-feats">${feats.map(f => `<li>${ICO.ok}${esc(f)}</li>`).join('')}</ul></div>
           <div><h3 class="lp-h">${p.cat === 'shoes' ? 'Material' : 'Fabric'} details</h3><ul class="lp-fab">${fabric.map(r => `<li>${ICO.tag}${r[0] ? `<span>${esc(r[0])}:</span> ` : ''}<b>${esc(r[1])}</b></li>`).join('')}</ul></div>
         </div>
-        ${p.colors && p.colors.length ? `<div class="lp-block"><h3 class="lp-h">Available colours <small>যে কালারগুলো আছে</small></h3><div class="lp-avail">${p.colors.map(x => `<div><img src="${esc(p.img)}" alt=""><span><i style="background:${esc(x[1])}"></i>${esc(x[0])}</span></div>`).join('')}</div></div>` : ''}
-        <div class="lp-block"><h3 class="lp-h">Why you will love it <small>কাছ থেকে দেখুন</small></h3>
+        ${p.colors && p.colors.length ? `<div class="lp-block"><h3 class="lp-h">Available colours <small>Available colours</small></h3><div class="lp-avail">${p.colors.map(x => `<div><img src="${esc(p.img)}" alt=""><span><i style="background:${esc(x[1])}"></i>${esc(x[0])}</span></div>`).join('')}</div></div>` : ''}
+        <div class="lp-block"><h3 class="lp-h">Why you will love it <small>Take a closer look</small></h3>
           <div class="lp-why">${details.map(d => `<div style="background-image:url('${esc(d[0])}');background-size:${d[1]};background-position:${d[2]}"></div>`).join('')}</div></div>
-        ${chart ? `<div class="lp-block" id="sizeChartBox"><h3 class="lp-h">Size chart <small>সাইজ চার্ট</small></h3><table class="chart lp-chart">${chart.map((r, i) => `<tr>${r.map(v => i ? `<td>${v}</td>` : `<th>${v}</th>`).join('')}</tr>`).join('')}</table></div>` : ''}
-        ${reviews.length ? `<div class="lp-block"><h3 class="lp-h">Customers say <small>কাস্টমার রিভিউ</small></h3><div class="lp-revs">${reviews.map(r => `<div><span class="st">★★★★★</span><p>${esc(r[1])}</p><b>– ${esc(r[0] || 'Customer')}</b></div>`).join('')}</div></div>` : ''}
-        <div class="lp-block"><h3 class="lp-h">Delivery information <small>ডেলিভারি তথ্য</small></h3>
-          <div class="lp-deliv"><div>${ICO.bike}<p><b>ঢাকার ভিতরে</b>ডেলিভারি চার্জ: ৳70<br>সময়: ১-২ দিন</p></div><div>${ICO.van}<p><b>ঢাকার বাইরে</b>ডেলিভারি চার্জ: ৳130<br>সময়: ২-৪ দিন</p></div></div>
-          <div class="lp-cod">${ICO.cash} সারা বাংলাদেশে ক্যাশ অন ডেলিভারি, পণ্য হাতে পেয়ে টাকা দিন</div></div>
+        ${chart ? `<div class="lp-block" id="sizeChartBox"><h3 class="lp-h">Size chart <small>Size chart</small></h3><table class="chart lp-chart">${chart.map((r, i) => `<tr>${r.map(v => i ? `<td>${v}</td>` : `<th>${v}</th>`).join('')}</tr>`).join('')}</table></div>` : ''}
+        ${reviews.length ? `<div class="lp-block"><h3 class="lp-h">Customers say <small>Customer reviews</small></h3><div class="lp-revs">${reviews.map(r => `<div><span class="st">★★★★★</span><p>${esc(r[1])}</p><b>– ${esc(r[0] || 'Customer')}</b></div>`).join('')}</div></div>` : ''}
+        <div class="lp-block"><h3 class="lp-h">Delivery information <small>Delivery info</small></h3>
+          <div class="lp-deliv"><div>${ICO.bike}<p><b>Inside Dhaka</b>Delivery charge: ৳70<br>Time: 1-2 days</p></div><div>${ICO.van}<p><b>Outside Dhaka</b>Delivery charge: ৳130<br>Time: 2-4 days</p></div></div>
+          <div class="lp-cod">${ICO.cash} Cash on Delivery all over Bangladesh, pay when you receive</div></div>
       </div>
       <div class="lp-r">
         <div class="lp-head"><span class="lp-new">${p.isNew ? 'New arrival' : esc(c ? c.name : '')}</span><h1>${esc(p.name)}</h1>
           <div class="lp-price"><b>${money(price)}</b>${off ? `<s>${money(p.price)}</s><em>${off}% OFF</em>` : ''}</div>
           <ul class="lp-pts">${feats.slice(0, 4).map(f => `<li>${ICO.q}${esc(f)}</li>`).join('')}</ul></div>
         <form class="lp-order" id="orderForm" novalidate>
-          <h2>অর্ডার করুন <small>Place your order</small></h2>
-          ${p.colors && p.colors.length ? `<div class="lp-step"><h4>১. কালার বেছে নিন <span id="cName">${esc(color)}</span></h4><div class="lp-colors">${p.colors.map((x, i) => `<button type="button" class="${i ? '' : 'on'}" data-c="${esc(x[0])}"><i style="background:${esc(x[1])}"></i><img src="${esc(p.img)}" alt=""><span>${esc(x[0])}</span></button>`).join('')}</div></div>` : ''}
-          ${p.sizes && p.sizes.length ? `<div class="lp-step"><h4>২. সাইজ বেছে নিন ${chart ? '<a href="#" id="chartLink">সাইজ চার্ট</a>' : ''}</h4><div class="lp-sizes">${p.sizes.map(s => so.includes(s) ? `<button type="button" class="out" disabled title="Out of stock">${esc(s)}</button>` : `<button type="button" class="${s === size ? 'on' : ''}" data-s="${esc(s)}">${esc(s)}</button>`).join('')}</div></div>` : ''}
-          <div class="lp-step lp-row"><h4>৩. পরিমাণ</h4><div class="qty"><button type="button" data-q="-1">−</button><input id="qty" value="1" inputmode="numeric"><button type="button" data-q="1">+</button></div></div>
-          <div class="lp-step"><h4>৪. ডেলিভারি এলাকা</h4><div class="lp-zone">
-            <label class="on"><input type="radio" name="zone" value="inside" checked><span>ঢাকার ভিতরে</span><b>৳70</b></label>
-            <label><input type="radio" name="zone" value="outside"><span>ঢাকার বাইরে</span><b>৳130</b></label></div></div>
-          <div class="lp-step"><h4>৫. আপনার তথ্য</h4>
-            <label class="lp-in">${ICO.user}<input name="name" required placeholder="আপনার নাম লিখুন"></label>
-            <label class="lp-in">${ICO.phone}<input name="phone" required inputmode="tel" placeholder="মোবাইল নম্বর লিখুন (01XXXXXXXXX)"></label>
-            <label class="lp-in ta">${ICO.pin}<textarea name="address" rows="2" required placeholder="সম্পূর্ণ ঠিকানা লিখুন (বাসা, রোড, এলাকা, জেলা)"></textarea></label></div>
-          <div class="lp-step"><h4>৬. অতিরিক্ত নোট <small>(ঐচ্ছিক)</small></h4><textarea class="lp-note" name="note" rows="2" placeholder="কোনো কিছু বলার থাকলে এখানে লিখুন..."></textarea></div>
+          <h2>Order now <small>Place your order</small></h2>
+          ${p.colors && p.colors.length ? `<div class="lp-step"><h4>1. Choose colour <span id="cName">${esc(color)}</span></h4><div class="lp-colors">${p.colors.map((x, i) => `<button type="button" class="${i ? '' : 'on'}" data-c="${esc(x[0])}"><i style="background:${esc(x[1])}"></i><img src="${esc(p.img)}" alt=""><span>${esc(x[0])}</span></button>`).join('')}</div></div>` : ''}
+          ${p.sizes && p.sizes.length ? `<div class="lp-step"><h4>2. Choose size ${chart ? '<a href="#" id="chartLink">Size chart</a>' : ''}</h4><div class="lp-sizes">${p.sizes.map(s => so.includes(s) ? `<button type="button" class="out" disabled title="Out of stock">${esc(s)}</button>` : `<button type="button" class="${s === size ? 'on' : ''}" data-s="${esc(s)}">${esc(s)}</button>`).join('')}</div></div>` : ''}
+          <div class="lp-step lp-row"><h4>3. Quantity</h4><div class="qty"><button type="button" data-q="-1">−</button><input id="qty" value="1" inputmode="numeric"><button type="button" data-q="1">+</button></div></div>
+          <div class="lp-step"><h4>4. Delivery area</h4><div class="lp-zone">
+            <label class="on"><input type="radio" name="zone" value="inside" checked><span>Inside Dhaka</span><b>৳70</b></label>
+            <label><input type="radio" name="zone" value="outside"><span>Outside Dhaka</span><b>৳130</b></label></div></div>
+          <div class="lp-step"><h4>5. Your details</h4>
+            <label class="lp-in">${ICO.user}<input name="name" required placeholder="Enter your name"></label>
+            <label class="lp-in">${ICO.phone}<input name="phone" required inputmode="tel" placeholder="Mobile number (01XXXXXXXXX)"></label>
+            <label class="lp-in ta">${ICO.pin}<textarea name="address" rows="2" required placeholder="Full address (house, road, area, district)"></textarea></label></div>
+          <div class="lp-step"><h4>6. Extra note <small>(optional)</small></h4><textarea class="lp-note" name="note" rows="2" placeholder="Anything we should know..."></textarea></div>
           <div class="lp-sum" id="lpSum"></div>
           <p class="lp-err" id="lpErr"></p>
-          <button class="lp-btn" id="confirmBtn" ${noStock ? 'disabled' : ''}>${noStock ? 'স্টক শেষ' : 'অর্ডার কনফার্ম করুন'}</button>
-          <p class="lp-safe">${ICO.lock} আপনার তথ্য সম্পূর্ণ নিরাপদ · পণ্য হাতে পেয়ে টাকা দিন</p>
-          <button type="button" class="lp-cart" id="addBtn" ${noStock ? 'disabled' : ''}>অথবা কার্টে রাখুন (Add to cart)</button>
+          <button class="lp-btn" id="confirmBtn" ${noStock ? 'disabled' : ''}>${noStock ? 'Sold out' : 'Confirm order · অর্ডার কনফার্ম'}</button>
+          <p class="lp-safe">${ICO.lock} Your details are safe · Pay when you receive</p>
+          <button type="button" class="lp-cart" id="addBtn" ${noStock ? 'disabled' : ''}>Or add to cart</button>
         </form>
       </div>
     </div>
-    <section class="lp-why-band"><h2>কেন Rana Shop থেকে কিনবেন?</h2><div class="wrap">
-      <div>${ICO.q}<p><b>প্রিমিয়াম কোয়ালিটি</b>১০০% বাছাই করা পণ্য</p></div>
-      <div>${ICO.cash}<p><b>ক্যাশ অন ডেলিভারি</b>হাতে পেয়ে টাকা দিন</p></div>
-      <div>${ICO.ret}<p><b>সহজ এক্সচেঞ্জ</b>৭ দিনের মধ্যে সাইজ বদল</p></div>
-      <div>${ICO.van}<p><b>দ্রুত ডেলিভারি</b>সারা বাংলাদেশে</p></div></div></section>
-    ${isHome && others.length ? `<section class="sec lp-more"><div class="wrap"><div class="sec-head"><h2>আরো প্রোডাক্ট <small>More products</small></h2><a href="#/collection">সব কালেকশন দেখুন</a></div><div class="grid">${others.map(card).join('')}</div></div></section>` : ''}
+    <section class="lp-why-band"><h2>Why shop with Rana Shop?</h2><div class="wrap">
+      <div>${ICO.q}<p><b>Premium quality</b>100% checked products</p></div>
+      <div>${ICO.cash}<p><b>Cash on Delivery</b>Pay when you receive</p></div>
+      <div>${ICO.ret}<p><b>Easy exchange</b>Size exchange within 7 days</p></div>
+      <div>${ICO.van}<p><b>Fast delivery</b>All over Bangladesh</p></div></div></section>
+    ${isHome && others.length ? `<section class="sec lp-more"><div class="wrap"><div class="sec-head"><h2>More products <small>More products</small></h2><a href="#/collection">View all collections</a></div><div class="grid">${others.map(card).join('')}</div></div></section>` : ''}
     ${!isHome && related.length ? `<section class="sec"><div class="wrap"><div class="sec-head"><h2>You may also like</h2><a href="#/c/${p.cat}">View all</a></div><div class="grid">${related.map(card).join('')}</div></div></section>` : ''}
-    <div class="stickybar" id="sticky"><div class="wrap sb-in"><img src="${esc(p.img)}" alt=""><div class="sb-t"><b>${esc(p.name)}</b><span>${money(price)}</span></div><button class="btn lp-gold" id="sbGo">অর্ডার করুন</button></div></div>`;
+    <div class="stickybar" id="sticky"><div class="wrap sb-in"><img src="${esc(p.img)}" alt=""><div class="sb-t"><b>${esc(p.name)}</b><span>${money(price)}</span></div><button class="btn lp-gold" id="sbGo">Order now</button></div></div>`;
     const zb = document.getElementById('zoomBox'), zi = document.getElementById('mainImg');
     zb.onmousemove = e => { if (e.target.closest('.arw')) return; const r = zb.getBoundingClientRect(); zi.style.transformOrigin = ((e.clientX - r.left) / r.width * 100) + '% ' + ((e.clientY - r.top) / r.height * 100) + '%'; zb.classList.add('on'); };
     zb.onmouseleave = () => zb.classList.remove('on');
@@ -299,8 +299,8 @@
     const q = document.getElementById('qty'); const qn = () => Math.max(1, Math.min(20, parseInt(q.value) || 1));
     const draw = () => {
       const n = qn(), sub = price * n, ship = zone === 'inside' ? (sub >= 3000 ? 0 : 70) : 130;
-      document.getElementById('lpSum').innerHTML = `<h4>অর্ডার সামারি</h4><div><span>পণ্যের দাম</span><span>${money(price)}</span></div><div><span>পরিমাণ</span><span>${n}</span></div>
-        <div><span>সাবটোটাল</span><b>${money(sub)}</b></div><div><span>ডেলিভারি চার্জ</span><span>${ship ? money(ship) : 'ফ্রি'}</span></div><div class="tot"><span>সর্বমোট</span><b>${money(sub + ship)}</b></div>`;
+      document.getElementById('lpSum').innerHTML = `<h4>Order summary</h4><div><span>Price</span><span>${money(price)}</span></div><div><span>Quantity</span><span>${n}</span></div>
+        <div><span>Subtotal</span><b>${money(sub)}</b></div><div><span>Delivery charge</span><span>${ship ? money(ship) : 'Free'}</span></div><div class="tot"><span>Total</span><b>${money(sub + ship)}</b></div>`;
       return { sub, ship, total: sub + ship, n };
     };
     app.querySelectorAll('[data-q]').forEach(b => b.onclick = () => { q.value = Math.max(1, Math.min(20, qn() + +b.dataset.q)); draw(); });
@@ -311,14 +311,14 @@
       if (noStock) return;
       const cart = RS.cart(); const key = p.id + '|' + color + '|' + size; const line = cart.find(l => l.key === key);
       if (line) line.qty += qn(); else cart.push({ key, id: p.id, color, size, qty: qn() });
-      RS.saveCart(cart); updateCount(); toast('কার্টে যোগ হয়েছে' + (size ? ' (' + size + ')' : ''));
+      RS.saveCart(cart); updateCount(); toast('Added to cart' + (size ? ' (' + size + ')' : ''));
     };
     const form = document.getElementById('orderForm'), err = document.getElementById('lpErr');
     form.onsubmit = e => {
       e.preventDefault(); if (noStock) return;
       const f = new FormData(form); const v = k => String(f.get(k) || '').trim();
-      const bad = !v('name') ? 'আপনার নাম লিখুন' : !/^(\+?88)?01[3-9]\d{8}$/.test(v('phone').replace(/[\s-]/g, '')) ? 'সঠিক মোবাইল নম্বর লিখুন (01XXXXXXXXX)' : !v('address') ? 'সম্পূর্ণ ঠিকানা লিখুন' : '';
-      if (bad) { err.textContent = bad; const el = form.querySelector(`[name="${bad.includes('নাম') ? 'name' : bad.includes('মোবাইল') ? 'phone' : 'address'}"]`); el.focus(); return; }
+      const bad = !v('name') ? 'Enter your name' : !/^(\+?88)?01[3-9]\d{8}$/.test(v('phone').replace(/[\s-]/g, '')) ? 'Enter a valid mobile number (01XXXXXXXXX)' : !v('address') ? 'Enter your full address' : '';
+      if (bad) { err.textContent = bad; const el = form.querySelector(`[name="${bad.includes('Name') ? 'name' : bad.includes('Mobile') ? 'phone' : 'address'}"]`); el.focus(); return; }
       err.textContent = '';
       const t = draw(); const orders = RS.orders(); const no = 'RS' + (1001 + orders.length);
       orders.unshift({ no, date: new Date().toISOString(), name: v('name'), email: '', phone: v('phone'), address: v('address'), zone, note: v('note'), pay: 'Cash on Delivery', status: 'Pending',
