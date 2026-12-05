@@ -1,1 +1,2 @@
 Extra product and banner photos in img/x/ are free-licence photos from Unsplash (unsplash.com/license): free for commercial use, no attribution required.
+p-sneaker-tt.webp: unsplash photo-1603808033192-082d6919d3e1 ; p-derby.webp: unsplash photo-1614252235316-8c857d38b5f4

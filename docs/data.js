@@ -4,7 +4,7 @@ window.RS = (function () {
     { slug: 'shirts', name: 'Shirts', img: 'img/photo-overshirt.webp' },
     { slug: 'pants', name: 'Pants', img: 'img/photo-pant.webp' },
     { slug: 't-shirts', name: 'T-Shirts', img: 'img/photo-tee.webp' },
-    { slug: 'shoes', name: 'Shoes', img: 'img/s13.webp' },
+    { slug: 'shoes', name: 'Shoes', img: 'img/x/p-sneaker-tt.webp' },
   ];
   const ls = {
     get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
@@ -15,6 +15,8 @@ window.RS = (function () {
     if (!saved) return window.SEED.map(p => ({ ...p }));
     // Dec 2026: add the new catalogue products once to lists saved before they existed
     if (!ls.get('rs_seed6', 0)) { const add = window.SEED.filter(x => x.added6 && !saved.some(y => y.id === x.id)); if (add.length) saved.unshift(...add.map(x => ({ ...x }))); ls.set('rs_seed6', 1); ls.set('rs_products', saved); }
+    // v8.1: logo-free shoe photos replace two branded ones in saved lists
+    saved.forEach(p => { const s = window.SEED.find(x => x.id === p.id); if (s && ((p.id === 13 && p.img === 'img/s13.webp') || (p.id === 47 && p.img === 'img/x/p-runner.webp'))) Object.assign(p, { img: s.img, name: s.name, slug: s.slug, desc: s.desc, colors: s.colors }); });
     // older saved lists pointed at drawings that were replaced by photos
     if (!saved.some(p => 'landing' in p)) { const l = window.SEED.find(x => x.landing); const t = l && saved.find(x => x.id === l.id); if (t) t.landing = 1; }
     return saved.filter(p => p.slug !== 'iridescent-high-top-sneaker' && !(/^img\/(s\d+\.webp|p\d+-0\.svg)$/.test(p.img) && p.img !== 'img/s13.webp' && !window.SEED.some(x => x.id === p.id))).map(p => { const s = window.SEED.find(x => x.id === p.id); return s && /^img\/(p\d+-0\.svg|s\d+\.webp)$/.test(p.img) && p.img !== s.img ? { ...p, img: s.img, name: s.name, slug: s.slug } : p; });
@@ -29,9 +31,13 @@ window.RS = (function () {
   const SHOP = { whatsapp: '01XXXXXXXXX',
     // Offer countdown on the homepage. Set a real end date/time, or '' to hide the timer.
     offerEnd: '2026-11-30T23:59:00+06:00' };
+  // Footer / contact details. Defaults below; the demo admin (Settings page) can change them.
+  const SET_DEF = { phone: '01XXXXXXXXX', whatsapp: '01XXXXXXXXX', email: 'hello@ranashop.com', address: 'Dhaka, Bangladesh', hours: 'Every day, 10am to 10pm',
+    facebook: '', instagram: '', tiktok: '', youtube: '', playStore: '', appStore: '' };
+  const settings = () => ({ ...SET_DEF, ...ls.get('rs_settings', {}) });
   const EMAILJS = { publicKey: '', serviceId: '', templateId: '' };
   return {
-    SHOP, EMAILJS, CATS, ls, products, saveProducts, slugify, money, esc, now,
+    SHOP, EMAILJS, CATS, ls, settings, saveSettings: s => ls.set('rs_settings', s), subs: () => ls.get('rs_subs', []), saveSubs: l => ls.set('rs_subs', l), products, saveProducts, slugify, money, esc, now,
     cat: s => CATS.find(c => c.slug === s),
     cart: () => ls.get('rs_cart', []), saveCart: c => ls.set('rs_cart', c),
     orders: () => ls.get('rs_orders', []), saveOrders: o => ls.set('rs_orders', o),

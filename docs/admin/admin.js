@@ -29,6 +29,7 @@
       <a href="#/orders" class="${active === 'orders' ? 'on' : ''}">Orders ${pending ? `<span class="pill y" style="margin-left:6px">${pending}</span>` : ''}</a>
       <a href="#/products" class="${active === 'products' ? 'on' : ''}">Products</a>
       <a href="#/new" class="${active === 'new' ? 'on' : ''}">+ Add product</a>
+      <a href="#/settings" class="${active === 'settings' ? 'on' : ''}">Settings</a>
       <a href="../" target="_blank">View website ↗</a>
       <a href="#" id="logout">Log out</a></aside>
       <main class="adm-main"><h1>${title}${action || ''}</h1>${body}</main></div>`;
@@ -213,11 +214,21 @@
       if (RS.saveProducts(list)) { toast(p ? 'Product saved' : 'Product added'); location.hash = '#/products'; }
     };
   }
+  function settings() {
+    const S = RS.settings(), subs = RS.subs();
+    const F = [['phone', 'Phone (footer + contact page)'], ['whatsapp', 'WhatsApp number'], ['email', 'Email'], ['address', 'Address'], ['hours', 'Opening hours'],
+      ['facebook', 'Facebook page link'], ['instagram', 'Instagram link'], ['tiktok', 'TikTok link'], ['youtube', 'YouTube link'], ['playStore', 'Google Play app link (empty = "Soon")'], ['appStore', 'App Store app link (empty = "Soon")']];
+    shell('settings', 'Settings', `<form class="box" id="setForm"><p style="color:var(--muted);margin-bottom:14px">These show in the website footer, the Contact page and the order confirmation.</p>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px">${F.map(([k, l]) => `<label style="display:block"><span style="display:block;font-size:.85rem;margin-bottom:5px">${l}</span><input name="${k}" value="${esc(S[k] || '')}" style="width:100%"></label>`).join('')}</div>
+      <button class="btn" style="margin-top:18px">Save settings</button></form>
+      <div class="box" style="margin-top:20px"><h3 style="margin-bottom:10px">Newsletter subscribers (${subs.length})</h3>${subs.length ? `<table class="tbl"><tr><th>Email</th><th>Date</th></tr>${subs.map(x => `<tr><td>${esc(x.email)}</td><td>${new Date(x.date).toLocaleString('en-GB')}</td></tr>`).join('')}</table>` : '<p style="color:var(--muted)">No subscribers yet.</p>'}</div>`);
+    document.getElementById('setForm').onsubmit = e => { e.preventDefault(); const f = new FormData(e.target), o = {}; F.forEach(([k]) => { o[k] = String(f.get(k) || '').trim(); }); RS.saveSettings(o); toast('Settings saved'); };
+  }
   function toast(msg) { let t = document.getElementById('toast'); if (!t) { t = document.createElement('div'); t.id = 'toast'; t.className = 'toast'; document.body.appendChild(t); } t.textContent = msg; t.classList.add('show'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('show'), 2200); }
   function route() {
     if (!authed()) return login();
     const h = location.hash.replace(/^#\/?/, '').split('/');
-    ({ '': dash, orders, order: () => order(h[1], h[2] === 'print'), products, new: () => form(), edit: () => form(h[1]) }[h[0]] || dash)();
+    ({ '': dash, orders, order: () => order(h[1], h[2] === 'print'), products, new: () => form(), edit: () => form(h[1]), settings }[h[0]] || dash)();
     window.scrollTo(0, 0);
   }
   window.addEventListener('hashchange', route); route();

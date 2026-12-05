@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0">
-<script>/* always show the newest design: reload once if the server has a newer version */(function(){var V="1796481741";try{fetch("version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=(t||"").trim();if(t&&t!==V&&sessionStorage.getItem("rs_rl")!==t){sessionStorage.setItem("rs_rl",t);location.replace(location.pathname+"?v="+t+location.hash)}}).catch(function(){})}catch(e){}if(navigator.serviceWorker&&navigator.serviceWorker.getRegistrations){navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){r.unregister()})})}})();</script>
+<script>/* always show the newest design: reload once if the server has a newer version */(function(){var V="1796484061";try{fetch("version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=(t||"").trim();if(t&&t!==V&&sessionStorage.getItem("rs_rl")!==t){sessionStorage.setItem("rs_rl",t);location.replace(location.pathname+"?v="+t+location.hash)}}).catch(function(){})}catch(e){}if(navigator.serviceWorker&&navigator.serviceWorker.getRegistrations){navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){r.unregister()})})}})();</script>
 <title>Rana Shop | Premium Menswear in Bangladesh: Shirts, Pants, T-Shirts, Shoes</title>
 <meta name="description" content="Rana Shop: premium menswear in Bangladesh. Shirts, pants, t-shirts and shoes with Cash on Delivery all over Bangladesh. প্রিমিয়াম শার্ট, প্যান্ট, টি-শার্ট ও জুতা, Cash on Delivery।">
 <meta name="robots" content="index, follow, max-image-preview:large">
@@ -27,7 +27,7 @@
 <link rel="icon" href="img/favicon.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Sora:wght@500;600;700;800&family=Jost:wght@300;400;500;600&family=Anek+Bangla:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=1796481741">
+<link rel="stylesheet" href="style.css?v=1796484061">
 </head>
 <body>
 <div class="topbar">Free delivery in Dhaka over ৳3,000<span class="tb2">&nbsp;&nbsp;·&nbsp;&nbsp;Cash on Delivery nationwide&nbsp;&nbsp;·&nbsp;&nbsp;7-day size exchange</span></div>
@@ -36,8 +36,9 @@
     <a class="logo" href="#/"><img class="mark-img" src="img/logo-mark.png" alt="Rana Shop logo"><span>RANA SHOP</span></a>
     <form class="x-search" id="xSearch" role="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input name="q" type="search" placeholder="Search shirts, jeans, tees..." aria-label="Search"></form>
     <div class="icons">
-      <a href="#/shop" class="x-ic" title="Shop"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg><small>Shop</small></a>
-      <a href="#/cart" class="x-ic" title="Cart"><svg viewBox="0 0 24 24"><path d="M6.3 7h11.4a1 1 0 0 1 1 1.1l-1.1 11a1 1 0 0 1-1 .9H7.4a1 1 0 0 1-1-.9L5.3 8.1A1 1 0 0 1 6.3 7z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg><span class="badge" id="cartCount">0</span><small>Cart</small></a>
+      <a href="#/info/track" class="x-ic x-ic-h" title="Track order"><svg viewBox="0 0 24 24"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="17.5" r="1.6"/><circle cx="17" cy="17.5" r="1.6"/></svg><small>Track</small></a>
+      <a href="#/wishlist" class="x-ic" title="Wishlist"><svg viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/></svg><span class="badge" id="wishCount" hidden>0</span><small>Wishlist</small></a>
+      <a href="#/cart" class="x-ic" title="Cart"><svg viewBox="0 0 24 24"><path d="M6.3 7h11.4a1 1 0 0 1 1 1.1l-1.1 11a1 1 0 0 1-1 .9H7.4a1 1 0 0 1-1-.9L5.3 8.1A1 1 0 0 1 6.3 7z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg><span class="badge" id="cartCount">0</span><small>Bag</small></a>
     </div>
   </div>
   <nav class="nav x-nav"><div class="wrap"><a href="#/">Home</a><a href="#/shop">New In</a><a href="#/c/shirts">Shirts</a><a href="#/c/pants">Pants</a><a href="#/c/t-shirts">T-Shirts</a><a href="#/c/shoes">Shoes</a><a href="#/sale" class="x-sale">Sale</a></div></nav>
@@ -45,23 +46,38 @@
 <main id="app"><noscript><div class="wrap" style="padding:40px 24px"><h1>Rana Shop: Premium Menswear in Bangladesh</h1><p>Shirts, pants, t-shirts and shoes with Cash on Delivery all over Bangladesh. Please turn on JavaScript to order.</p></div></noscript></main>
 <footer class="ft nx-ft x-ft">
   <div class="wrap">
+    <div class="x-news">
+      <div class="x-news-t"><small>THE RANA LIST</small><h3>New drops and private sales, first.</h3><p>Early access to new collections and members-only offers. No spam, unsubscribe any time.</p></div>
+      <form class="x-news-f" id="xNews" novalidate><input type="email" name="e" placeholder="Your email address" aria-label="Email address" autocomplete="email"><button type="submit">Subscribe</button><span class="x-news-m" id="xNewsMsg" role="status"></span></form>
+    </div>
     <div class="x-ft-grid">
-      <div class="x-ft-brand"><a class="logo" href="#/"><img class="mark-img" src="img/logo-mark.png" alt="Rana Shop logo"><span>RANA SHOP</span></a><p>Modern menswear for everyday life. Designed in Dhaka.</p>
-        <div class="x-social"><a href="#" aria-label="Facebook">Facebook</a><a href="#" aria-label="Instagram">Instagram</a><a href="#" aria-label="TikTok">TikTok</a></div></div>
-      <div><h4>Shop</h4><a href="#/shop">New In</a><a href="#/c/shirts">Shirts</a><a href="#/c/pants">Pants</a><a href="#/c/t-shirts">T-Shirts</a><a href="#/c/shoes">Shoes</a><a href="#/sale">Sale</a></div>
-      <div><h4>Help</h4><a href="#/cart">Your bag</a><a href="#/checkout">Checkout</a><a href="#/">Size guide</a><a href="#/">Delivery &amp; returns</a></div>
-      <div><h4>Service</h4><a>Cash on Delivery</a><a>Nationwide delivery</a><a>7-day size exchange</a><a>Dhaka 1-2 days</a></div>
+      <div class="x-ft-brand"><a class="logo" href="#/"><img class="mark-img" src="img/logo-mark.png" alt="Rana Shop logo"><span>RANA SHOP</span></a><p>Modern menswear for everyday life. Designed in Dhaka, delivered across Bangladesh.</p>
+        <div class="x-soc" id="xSoc"></div>
+        <h4 class="x-app-h">Get the app</h4><div class="x-apps" id="xApps"></div></div>
+      <div><h4>Shop</h4><a href="#/shop">New in</a><a href="#/c/shirts">Shirts</a><a href="#/c/pants">Pants</a><a href="#/c/t-shirts">T-Shirts</a><a href="#/c/shoes">Shoes</a><a href="#/sale">Sale</a></div>
+      <div><h4>Help</h4><a href="#/info/contact">Contact us</a><a href="#/info/track">Track your order</a><a href="#/info/delivery">Delivery</a><a href="#/info/returns">Returns &amp; exchange</a><a href="#/info/size">Size guide</a><a href="#/info/faq">FAQ</a></div>
+      <div><h4>Company</h4><a href="#/info/about">About Rana Shop</a><a href="#/wishlist">Wishlist</a><a href="#/info/privacy">Privacy policy</a><a href="#/info/terms">Terms of service</a><a href="#/info/refund">Refund policy</a></div>
+      <div class="x-ft-ct"><h4>Contact</h4><div id="xContact"></div></div>
+    </div>
+    <div class="x-trust">
+      <div><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="1.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><p><b>Secure checkout</b>Your details stay private</p></div>
+      <div><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="11" rx="1.5"/><circle cx="12" cy="12.5" r="2.5"/></svg><p><b>Cash on Delivery</b>Pay at your door</p></div>
+      <div><svg viewBox="0 0 24 24"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="17.5" r="1.6"/><circle cx="17" cy="17.5" r="1.6"/></svg><p><b>Nationwide delivery</b>With trusted courier partners</p></div>
+      <div><svg viewBox="0 0 24 24"><path d="M4 9h13l-3-3M20 15H7l3 3"/></svg><p><b>7-day exchange</b>Easy size swaps</p></div>
     </div>
     <div class="x-ft-word" aria-hidden="true">RANA SHOP</div>
-    <div class="x-ft-bar"><span>© <span id="yr"></span> Rana Shop. All rights reserved.</span><span class="x-pay">Cash on Delivery · bKash · Nagad · Visa · Mastercard</span></div>
+    <div class="x-ft-bar">
+      <div class="x-legal"><span>© <span id="yr"></span> Rana Shop</span><a href="#/info/privacy">Privacy</a><a href="#/info/terms">Terms</a><a href="#/info/refund">Refunds</a></div>
+      <div class="x-pay"><span>We accept</span><i class="pm"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="11" rx="1.5"/><circle cx="12" cy="12.5" r="2.5"/></svg>COD</i><i class="pm pm-b">bKash</i><i class="pm pm-b">Nagad</i><i class="pm pm-v">VISA</i><i class="pm pm-mc"><svg viewBox="0 0 30 18"><circle cx="11" cy="9" r="7"/><circle cx="19" cy="9" r="7"/></svg></i><i class="pm pm-ax">AMEX</i></div>
+    </div>
     <div class="sig"><span class="sg-l">Designed &amp; developed by</span><span class="sg-n"><a href="https://www.linkedin.com/in/abid-islam-a926ab2b5/" target="_blank" rel="noopener"><i class="sg-i sg-li">in</i>Abid Islam</a><a href="https://boostnixmedia.com/" target="_blank" rel="noopener"><i class="sg-i sg-bx">B</i>Boostnix Media</a></span></div>
   </div>
 </footer>
 <div class="toast" id="toast"></div>
 <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4.4.1/dist/email.min.js"></script>
-<script src="products.js?v=1796481741"></script>
-<script src="data.js?v=1796481741"></script>
+<script src="products.js?v=1796484061"></script>
+<script src="data.js?v=1796484061"></script>
 <script>document.addEventListener("submit",function(e){if(e.target.id==="xSearch"){e.preventDefault();var q=e.target.q.value.trim();location.hash=q?"#/search/"+encodeURIComponent(q):"#/shop"}});</script>
-<script src="app.js?v=1796481741"></script>
+<script src="app.js?v=1796484061"></script>
 </body>
 </html>

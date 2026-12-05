@@ -14,7 +14,7 @@
     const cols = p.colors || [];
     return `<a class="card" href="#/p/${esc(p.slug)}"><div class="ph"><img src="${esc(p.img)}" alt="${esc(p.name)}" loading="lazy">
       ${off ? `<span class="tag">-${off}%</span>` : p.isNew ? '<span class="tag new">New</span>' : ''}
-      <button type="button" class="heart ${liked ? 'on' : ''}" data-wish="${p.id}" aria-label="Wishlist">${liked ? '♥' : '♡'}</button>
+      <button type="button" class="heart ${liked ? 'on' : ''}" data-wish="${p.id}" aria-label="Wishlist"><svg viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/></svg></button>
       <button type="button" class="qadd" data-add="${p.id}">+ Add to cart</button></div>
       <div class="ci"><small class="ccat">${esc(cat)}</small><h3>${esc(p.name)}</h3>
       <div class="cprice">${off ? `<b class="red">${money(p.sale)}</b><s>${money(p.price)}</s><em>Save ${money(p.price - p.sale)}</em>` : `<b>${money(p.price)}</b>`}</div>
@@ -24,7 +24,7 @@
     const h = e.target.closest('[data-wish]'), q = e.target.closest('[data-add]');
     if (!h && !q) return;
     e.preventDefault(); e.stopPropagation();
-    if (h) { const id = +h.dataset.wish; let w = wish(); const on = !w.includes(id); w = on ? [...w, id] : w.filter(x => x !== id); RS.ls.set('rs_wish', w); h.classList.toggle('on', on); h.textContent = on ? '♥' : '♡'; toast(on ? 'Saved to wishlist' : 'Removed from wishlist'); }
+    if (h) { const id = +h.dataset.wish; let w = wish(); const on = !w.includes(id); w = on ? [...w, id] : w.filter(x => x !== id); RS.ls.set('rs_wish', w); h.classList.toggle('on', on); toast(on ? 'Saved to wishlist' : 'Removed from wishlist'); wishCount(); }
     if (q) { const p = RS.products().find(x => x.id === +q.dataset.add); if (!p) return; const color = ((p.colors || [])[0] || [''])[0], size = (p.sizes || []).find(s => !(p.soldOut || []).includes(s)) || '';
       if (p.sizes && p.sizes.length && !size) { toast('Out of stock'); return; }
       const cart = RS.cart(); const key = p.id + '|' + color + '|' + size; const l = cart.find(x => x.key === key); if (l) l.qty++; else cart.push({ key, id: p.id, color, size, qty: 1 });
@@ -86,10 +86,10 @@
     ${charts.length ? `<section class="nx-sec wrap kl-chart nx-chart"><details class="x-size"><summary><span><small>SIZE GUIDE</small><b>Find your size</b></span><i>+</i></summary><p class="muted">All measurements in inches</p>
       <div class="kl-tabs">${charts.map((c, i) => `<button type="button" class="${i ? '' : 'on'}" data-tab="${c.slug}">${c.name}</button>`).join('')}</div>
       <div class="nx-tblw">${charts.map((c, i) => `<table class="kl-tbl" data-t="${c.slug}" ${i ? 'hidden' : ''}>${SIZE_CHART[c.slug].map((r, k) => `<tr>${r.map(v => k ? `<td>${v}</td>` : `<th>${v}</th>`).join('')}</tr>`).join('')}</table>`).join('')}</div></details></section>` : ''}
-    <section class="kl-sec nx-order" id="order"><div class="wrap"><div class="nx-head"><div><small>QUICK ORDER</small><h2>Pick your products and sizes, then fill in the form</h2></div></div><p class="kl-how">Tap a product photo or size to add it to your order. You can order several products at once.</p>
+    <section class="kl-sec nx-order" id="order"><div class="wrap"><div class="nx-head"><div><small>QUICK ORDER</small><h2>Order in a few taps</h2></div></div><p class="kl-how">Tap a photo or a size to add it. Order as many pieces as you like, then fill in your details.</p>
       <form class="kl-form" id="klForm" novalidate>
-        <div class="kl-prods">${ps.map(p => { const so = p.soldOut || []; return `<div class="kl-pc" data-id="${p.id}"><div class="im"><img src="${esc(p.img)}" alt="" loading="lazy">${p.sale && p.sale < p.price ? `<em>-${Math.round((1 - p.sale / p.price) * 100)}%</em>` : ''}</div>
-          <span class="ok">✓ Selected</span><b>${esc(p.name)}</b><div class="pr">${p.sale && p.sale < p.price ? `<s>${money(p.price)}</s>` : ''}<span>${money(now(p))}</span></div><small>Select size</small>
+        <div class="kl-prods">${ps.map(p => { const so = p.soldOut || []; return `<div class="kl-pc" data-id="${p.id}"><div class="im"><img src="${esc(p.img)}" alt="${esc(p.name)}" loading="lazy">${p.sale && p.sale < p.price ? `<em>-${Math.round((1 - p.sale / p.price) * 100)}%</em>` : ''}<span class="ok">✓ Selected</span></div>
+          <div class="kl-tx"><small class="kl-cat">${esc((RS.cat(p.cat) || {}).name || '')}</small><b>${esc(p.name)}</b><div class="pr"><span class="${p.sale && p.sale < p.price ? 'sl' : ''}">${money(now(p))}</span>${p.sale && p.sale < p.price ? `<s>${money(p.price)}</s>` : ''}</div></div>
           <div class="sz">${(p.sizes && p.sizes.length ? p.sizes : ['Free']).map(s => so.includes(s) ? `<button type="button" disabled>${esc(s)}</button>` : `<button type="button" data-s="${esc(s)}">${esc(s)}</button>`).join('')}</div></div>`; }).join('')}</div>
         <div class="kl-bill">
           <div class="kl-in"><label>Your name <i>*</i><input name="name" placeholder="Your full name"></label>
@@ -242,17 +242,17 @@
           ${imgs.length > 1 ? '<button type="button" class="arw l" data-d="-1">‹</button><button type="button" class="arw r" data-d="1">›</button>' : ''}${off ? `<span class="lp-off">-${off}%</span>` : ''}</div>
           ${imgs.length > 1 ? `<div class="lp-thumbs">${imgs.map((s, i) => `<button type="button" class="${i ? '' : 'on'}" data-i="${i}"><img src="${esc(s)}" alt=""></button>`).join('')}</div>` : ''}</div>
         <div class="lp-trust"><div>${ICO.q}<p><b>Premium Quality</b>100% checked quality</p></div><div>${ICO.ok}<p><b>Soft & Comfortable</b>All-day comfort</p></div><div>${ICO.tag}<p><b>Perfect Stitching</b>Strong and durable</p></div></div>
-        <div class="lp-block"><h3 class="lp-h">Description <small>Details</small></h3><p class="lp-desc">${esc(p.desc)}</p></div>
+        <div class="lp-block"><h3 class="lp-h">Description</h3><p class="lp-desc">${esc(p.desc)}</p></div>
         <div class="lp-block lp-two">
-          <div><h3 class="lp-h">Key features <small>Highlights</small></h3><ul class="lp-feats">${feats.map(f => `<li>${ICO.ok}${esc(f)}</li>`).join('')}</ul></div>
+          <div><h3 class="lp-h">Key features</h3><ul class="lp-feats">${feats.map(f => `<li>${ICO.ok}${esc(f)}</li>`).join('')}</ul></div>
           <div><h3 class="lp-h">${p.cat === 'shoes' ? 'Material' : 'Fabric'} details</h3><ul class="lp-fab">${fabric.map(r => `<li>${ICO.tag}${r[0] ? `<span>${esc(r[0])}:</span> ` : ''}<b>${esc(r[1])}</b></li>`).join('')}</ul></div>
         </div>
-        ${p.colors && p.colors.length ? `<div class="lp-block"><h3 class="lp-h">Available colours <small>Available colours</small></h3><div class="lp-avail">${p.colors.map(x => `<div><img src="${esc(p.img)}" alt=""><span><i style="background:${esc(x[1])}"></i>${esc(x[0])}</span></div>`).join('')}</div></div>` : ''}
-        <div class="lp-block"><h3 class="lp-h">Why you will love it <small>Take a closer look</small></h3>
-          <div class="lp-why">${details.map(d => `<div style="background-image:url('${esc(d[0])}');background-size:${d[1]};background-position:${d[2]}"></div>`).join('')}</div></div>
-        ${chart ? `<div class="lp-block" id="sizeChartBox"><h3 class="lp-h">Size chart <small>Size chart</small></h3><table class="chart lp-chart">${chart.map((r, i) => `<tr>${r.map(v => i ? `<td>${v}</td>` : `<th>${v}</th>`).join('')}</tr>`).join('')}</table></div>` : ''}
-        ${reviews.length ? `<div class="lp-block"><h3 class="lp-h">Customers say <small>Customer reviews</small></h3><div class="lp-revs">${reviews.map(r => `<div><span class="st">★★★★★</span><p>${esc(r[1])}</p><b>– ${esc(r[0] || 'Customer')}</b></div>`).join('')}</div></div>` : ''}
-        <div class="lp-block"><h3 class="lp-h">Delivery information <small>Delivery info</small></h3>
+        ${p.colors && p.colors.length ? `<div class="lp-block"><h3 class="lp-h">Available colours</h3><div class="lp-avail">${p.colors.map(x => `<div><img src="${esc(p.img)}" alt=""><span><i style="background:${esc(x[1])}"></i>${esc(x[0])}</span></div>`).join('')}</div></div>` : ''}
+        ${imgs.length > 1 ? '' : '<!--'}<div class="lp-block"><h3 class="lp-h">Take a closer look</h3>
+          <div class="lp-why">${details.map(d => `<div style="background-image:url('${esc(d[0])}');background-size:${d[1]};background-position:${d[2]}"></div>`).join('')}</div></div>${imgs.length > 1 ? '' : '-->'}
+        ${chart ? `<div class="lp-block" id="sizeChartBox"><h3 class="lp-h">Size chart</h3><table class="chart lp-chart">${chart.map((r, i) => `<tr>${r.map(v => i ? `<td>${v}</td>` : `<th>${v}</th>`).join('')}</tr>`).join('')}</table></div>` : ''}
+        ${reviews.length ? `<div class="lp-block"><h3 class="lp-h">Customers say</h3><div class="lp-revs">${reviews.map(r => `<div><span class="st">★★★★★</span><p>${esc(r[1])}</p><b>– ${esc(r[0] || 'Customer')}</b></div>`).join('')}</div></div>` : ''}
+        <div class="lp-block"><h3 class="lp-h">Delivery information</h3>
           <div class="lp-deliv"><div>${ICO.bike}<p><b>Inside Dhaka</b>Delivery charge: ৳70<br>Time: 1-2 days</p></div><div>${ICO.van}<p><b>Outside Dhaka</b>Delivery charge: ৳130<br>Time: 2-4 days</p></div></div>
           <div class="lp-cod">${ICO.cash} Cash on Delivery all over Bangladesh, pay when you receive</div></div>
       </div>
@@ -261,7 +261,7 @@
           <div class="lp-price"><b>${money(price)}</b>${off ? `<s>${money(p.price)}</s><em>${off}% OFF</em>` : ''}</div>
           <ul class="lp-pts">${feats.slice(0, 4).map(f => `<li>${ICO.q}${esc(f)}</li>`).join('')}</ul></div>
         <form class="lp-order" id="orderForm" novalidate>
-          <h2>Order now <small>Place your order</small></h2>
+          <h2>Place your order</h2>
           ${p.colors && p.colors.length ? `<div class="lp-step"><h4>1. Choose colour <span id="cName">${esc(color)}</span></h4><div class="lp-colors">${p.colors.map((x, i) => `<button type="button" class="${i ? '' : 'on'}" data-c="${esc(x[0])}"><i style="background:${esc(x[1])}"></i><img src="${esc(p.img)}" alt=""><span>${esc(x[0])}</span></button>`).join('')}</div></div>` : ''}
           ${p.sizes && p.sizes.length ? `<div class="lp-step"><h4>2. Choose size ${chart ? '<a href="#" id="chartLink">Size chart</a>' : ''}</h4><div class="lp-sizes">${p.sizes.map(s => so.includes(s) ? `<button type="button" class="out" disabled title="Out of stock">${esc(s)}</button>` : `<button type="button" class="${s === size ? 'on' : ''}" data-s="${esc(s)}">${esc(s)}</button>`).join('')}</div></div>` : ''}
           <div class="lp-step lp-row"><h4>3. Quantity</h4><div class="qty"><button type="button" data-q="-1">−</button><input id="qty" value="1" inputmode="numeric"><button type="button" data-q="1">+</button></div></div>
@@ -286,7 +286,7 @@
       <div>${ICO.cash}<p><b>Cash on Delivery</b>Pay when you receive</p></div>
       <div>${ICO.ret}<p><b>Easy exchange</b>Size exchange within 7 days</p></div>
       <div>${ICO.van}<p><b>Fast delivery</b>All over Bangladesh</p></div></div></section>
-    ${isHome && others.length ? `<section class="sec lp-more"><div class="wrap"><div class="sec-head"><h2>More products <small>More products</small></h2><a href="#/collection">View all collections</a></div><div class="grid">${others.map(card).join('')}</div></div></section>` : ''}
+    ${isHome && others.length ? `<section class="sec lp-more"><div class="wrap"><div class="sec-head"><h2>More products</h2><a href="#/collection">View all collections</a></div><div class="grid">${others.map(card).join('')}</div></div></section>` : ''}
     ${!isHome && related.length ? `<section class="sec"><div class="wrap"><div class="sec-head"><h2>You may also like</h2><a href="#/c/${p.cat}">View all</a></div><div class="grid">${related.map(card).join('')}</div></div></section>` : ''}
     <div class="stickybar" id="sticky"><div class="wrap sb-in"><img src="${esc(p.img)}" alt=""><div class="sb-t"><b>${esc(p.name)}</b><span>${money(price)}</span></div><button class="btn lp-gold" id="sbGo">Order now</button></div></div>`;
     const zb = document.getElementById('zoomBox'), zi = document.getElementById('mainImg');
@@ -344,7 +344,7 @@
   }
   function cart() {
     const ls = lines();
-    if (!ls.length) { app.innerHTML = '<div class="wrap empty"><h1 style="font-family:var(--hf);font-size:2.6rem;margin-bottom:10px">Your cart is empty</h1><p style="margin-bottom:24px">Find something you like.</p><a class="btn" href="#/shop">Shop now</a></div>'; return; }
+    if (!ls.length) { const sug = visible().filter(p => p.featured).slice(0, 5); app.innerHTML = `<div class="x-ph"><div class="wrap"><div class="crumbs"><a href="#/">Home</a> / <span>Bag</span></div><h1>Your bag</h1><p>Your bag is empty.</p></div></div><div class="wrap x-pgb"><div class="x-empty"><svg viewBox="0 0 24 24"><path d="M6.3 7h11.4a1 1 0 0 1 1 1.1l-1.1 11a1 1 0 0 1-1 .9H7.4a1 1 0 0 1-1-.9L5.3 8.1A1 1 0 0 1 6.3 7z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg><h2>Nothing in your bag yet</h2><p>Start with this week's most loved pieces.</p><a class="nx-btn" href="#/shop">Shop new in</a></div>${sug.length ? `<div class="nx-head x-sugh"><div><small>YOU MAY LIKE</small><h2>Most loved right now</h2></div></div><div class="grid nx-grid">${sug.map(card).join('')}</div>` : ''}</div>`; return; }
     const t = totals(ls, 'inside');
     app.innerHTML = `<div class="page-head"><div class="wrap"><h1>Your cart</h1></div></div><div class="wrap" style="padding:30px 24px 80px">
       <table class="cart-tbl">${ls.map((l, i) => `<tr><td><img src="${esc(l.p.img)}" alt=""></td><td><b style="font-weight:500">${esc(l.p.name)}</b><br><small style="color:var(--muted)">${esc([l.color, l.size].filter(Boolean).join(' / '))}</small></td>
@@ -394,13 +394,13 @@
   }
   function done(no) {
     const o = RS.orders().find(x => x.no === no) || {};
-    const wa = RS.SHOP.whatsapp.replace(/\D/g, '').replace(/^0/, '880');
+    const wa = waNum(RS.settings().whatsapp);
     const mailOn = RS.EMAILJS.publicKey && RS.EMAILJS.serviceId && RS.EMAILJS.templateId;
     app.innerHTML = `<div class="wrap done"><img src="img/logo-mark.png" alt="" style="width:72px;margin:0 auto 22px;border-radius:50%"><h1>Thank you!</h1>
       <p style="color:var(--muted);margin-bottom:6px">Your order has been placed.</p>
       <p style="font-size:1.4rem;margin-bottom:6px">Order number: <b>${esc(no)}</b></p>
       ${o.email && mailOn ? `<p style="color:var(--muted);margin-bottom:6px">We sent the details to <b>${esc(o.email)}</b>.</p>` : ''}
-      <p style="color:var(--muted);margin-bottom:28px">For any question, message us on WhatsApp: <b>${esc(RS.SHOP.whatsapp)}</b></p>
+      <p style="color:var(--muted);margin-bottom:28px">For any question, message us on WhatsApp: <b>${esc(RS.settings().whatsapp)}</b></p>
       <a class="btn" target="_blank" href="https://wa.me/${wa}?text=${encodeURIComponent('Hi, my order number is ' + no)}">WhatsApp us</a> <a class="btn ghost" href="#/shop">Continue shopping</a></div>`;
   }
   // per-page title, description and Product schema for search engines / link previews
@@ -415,6 +415,7 @@
     else if (h[0] === 'c') { const c = RS.cat(h[1]); if (c) { title = `Men's ${c.name} in Bangladesh | Rana Shop`; desc = `Shop men's ${c.name.toLowerCase()} at Rana Shop. Premium quality, Cash on Delivery all over Bangladesh.`; } }
     else if (h[0] === 'shop' || h[0] === 'collection') { title = 'All Products | Rana Shop'; }
     else if (h[0] === 'cart' || h[0] === 'checkout' || h[0] === 'done') { title = (h[0] === 'cart' ? 'Cart' : h[0] === 'checkout' ? 'Checkout' : 'Order placed') + ' | Rana Shop'; }
+    if (h[0] === 'info' && PAGES[h[1]]) title = PAGES[h[1]][0] + ' | Rana Shop'; else if (h[0] === 'wishlist') title = 'Wishlist | Rana Shop';
     document.title = title;
     if (desc) { set('meta[name="description"]', 'content', desc); set('meta[property="og:description"]', 'content', desc); }
     set('meta[property="og:title"]', 'content', title); set('meta[property="og:image"]', 'content', img); set('meta[property="og:url"]', 'content', BASE + location.hash);
@@ -422,12 +423,89 @@
     let tag = document.getElementById('ldPage'); if (tag) tag.remove();
     if (ld) { tag = document.createElement('script'); tag.type = 'application/ld+json'; tag.id = 'ldPage'; tag.textContent = JSON.stringify(ld); document.head.appendChild(tag); }
   }
+  // ---------- v8.1: footer contact/social/app badges (from admin Settings), newsletter, wishlist, info pages ----------
+  const SOC = {
+    facebook: '<svg viewBox="0 0 24 24"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.3H8v3h2.5V21z"/></svg>',
+    instagram: '<svg viewBox="0 0 24 24" class="st"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".6"/></svg>',
+    tiktok: '<svg viewBox="0 0 24 24"><path d="M16.6 3c.4 2.3 1.9 3.8 4.1 4v3.1c-1.5 0-2.9-.4-4.1-1.2v6.3c0 3.3-2.6 5.8-5.8 5.8S5 18.4 5 15.2s2.6-5.8 5.8-5.8c.3 0 .6 0 .9.1v3.2c-.3-.1-.6-.2-.9-.2-1.5 0-2.7 1.2-2.7 2.7s1.2 2.7 2.7 2.7 2.7-1.2 2.7-2.7V3z"/></svg>',
+    youtube: '<svg viewBox="0 0 24 24"><path d="M21.6 7.2a2.6 2.6 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.6 2.6 0 0 0 2.4 7.2C2 8.8 2 12 2 12s0 3.2.4 4.8a2.6 2.6 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.6 2.6 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8zM10 15V9l5.2 3z"/></svg>',
+  };
+  const APPLE = '<svg viewBox="0 0 24 24"><path d="M16.4 12.7c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9-.7 0-1.9-.8-3-.8-1.6 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.3 0 2.1-1.1 2.8-2.3.9-1.3 1.3-2.6 1.3-2.6s-2.5-1-2.5-3.8zM14.2 5.8c.6-.8 1.1-1.8 1-2.8-.9 0-2 .6-2.7 1.4-.6.7-1.1 1.7-1 2.7 1 .1 2-.5 2.7-1.3z"/></svg>';
+  const PLAY = '<svg viewBox="0 0 24 24" class="st"><path d="M5.5 3.6v16.8c0 .4.4.6.7.4l14.5-8.4c.3-.2.3-.6 0-.8L6.2 3.2c-.3-.2-.7 0-.7.4zM5.8 3.4l9.6 9.6M5.8 20.6l9.6-9.6"/></svg>';
+  const waNum = n => String(n || '').replace(/\D/g, '').replace(/^0/, '880');
+  function footerFill() {
+    const S = RS.settings();
+    const soc = Object.keys(SOC).map(k => `<a href="${esc(S[k] || '#/info/contact')}" ${S[k] ? 'target="_blank" rel="noopener"' : ''} aria-label="${k}" title="${k[0].toUpperCase() + k.slice(1)}">${SOC[k]}</a>`).join('');
+    const badge = (url, ico, l1, l2) => `<a class="x-app" href="${esc(url || '#')}" ${url ? 'target="_blank" rel="noopener"' : 'data-soon="1"'}>${ico}<span><small>${l1}</small><b>${l2}</b></span>${url ? '' : '<em>Soon</em>'}</a>`;
+    const el = id => document.getElementById(id);
+    if (el('xSoc')) el('xSoc').innerHTML = soc;
+    if (el('xApps')) el('xApps').innerHTML = badge(S.appStore, APPLE, 'Download on the', 'App Store') + badge(S.playStore, PLAY, 'Get it on', 'Google Play');
+    if (el('xContact')) el('xContact').innerHTML = `<a href="tel:${esc(S.phone)}">${ICO.phone}<span><small>Call us</small>${esc(S.phone)}</span></a>
+      <a href="https://wa.me/${waNum(S.whatsapp)}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/><path d="M9 9.5c.3 2.3 2.2 4.3 4.6 4.8l1-1.1 1.9.8"/></svg><span><small>WhatsApp</small>${esc(S.whatsapp)}</span></a>
+      <a href="mailto:${esc(S.email)}">${ICO.mail}<span><small>Email</small>${esc(S.email)}</span></a>
+      <a href="#/info/contact">${ICO.pin}<span><small>${esc(S.hours)}</small>${esc(S.address)}</span></a>`;
+    document.querySelectorAll('[data-soon]').forEach(a => a.onclick = e => { e.preventDefault(); toast('Our app is coming soon'); });
+    const f = el('xNews'); if (f && !f._on) { f._on = 1; f.onsubmit = e => { e.preventDefault(); const v = f.e.value.trim(), m = el('xNewsMsg');
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) { m.textContent = 'Please enter a valid email address.'; m.className = 'x-news-m bad'; f.e.focus(); return; }
+      const l = RS.subs(); if (!l.some(x => x.email === v.toLowerCase())) { l.unshift({ email: v.toLowerCase(), date: new Date().toISOString() }); RS.saveSubs(l); }
+      f.reset(); m.textContent = 'Thank you. You are on the list.'; m.className = 'x-news-m ok'; }; }
+  }
+  function wishCount() { const n = wish().filter(id => visible().some(p => p.id === id)).length, b = document.getElementById('wishCount'); if (b) { b.textContent = n; b.hidden = !n; } }
+  function wishlist() {
+    const ps = wish().map(id => visible().find(p => p.id === id)).filter(Boolean);
+    app.innerHTML = `<div class="x-ph"><div class="wrap"><div class="crumbs"><a href="#/">Home</a> / <span>Wishlist</span></div><h1>Wishlist</h1><p>${ps.length ? ps.length + ' saved item' + (ps.length > 1 ? 's' : '') : 'Tap the heart on any product to save it here.'}</p></div></div>
+      <div class="wrap x-pgb">${ps.length ? `<div class="grid nx-grid">${ps.map(card).join('')}</div>` : `<div class="x-empty">${'<svg viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/></svg>'}<h2>Nothing saved yet</h2><p>Save the pieces you love and come back to them any time.</p><a class="nx-btn" href="#/shop">Explore new in</a></div>`}</div>`;
+  }
+  const PAGES = {
+    about: ['About Rana Shop', 'Menswear made for everyday life.', () => `<p class="x-lead">Rana Shop is a Dhaka menswear label for shirts, pants, t-shirts and shoes that look sharp, feel easy and last.</p>
+      <p>We keep the collection small on purpose. Every piece is chosen for its fabric, cut and finishing, then checked by hand before it ships. No noise, no gimmicks: just well-made clothes at honest prices.</p>
+      <div class="x-cols3"><div><b>01</b><h3>Fabric first</h3><p>Breathable cottons, rigid denim and soft leathers picked for the Bangladeshi climate.</p></div><div><b>02</b><h3>Honest pricing</h3><p>Fair prices with no fake mark-ups. What you see is what you pay.</p></div><div><b>03</b><h3>Easy service</h3><p>Cash on Delivery nationwide and a 7-day size exchange on every order.</p></div></div>`],
+    contact: ['Contact us', 'We usually reply within an hour during opening times.', () => { const S = RS.settings(); return `<div class="x-cards">
+      <a href="tel:${esc(S.phone)}">${ICO.phone}<small>Call us</small><b>${esc(S.phone)}</b><span>${esc(S.hours)}</span></a>
+      <a href="https://wa.me/${waNum(S.whatsapp)}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/></svg><small>WhatsApp</small><b>${esc(S.whatsapp)}</b><span>Fastest way to reach us</span></a>
+      <a href="mailto:${esc(S.email)}">${ICO.mail}<small>Email</small><b>${esc(S.email)}</b><span>For orders and partnerships</span></a>
+      <div>${ICO.pin}<small>Address</small><b>${esc(S.address)}</b><span>Online store, delivery nationwide</span></div></div>`; }],
+    delivery: ['Delivery', 'Fast delivery across Bangladesh.', () => `<table class="x-tbl"><tr><th>Area</th><th>Charge</th><th>Time</th></tr><tr><td>Inside Dhaka</td><td>৳70 · free over ৳3,000</td><td>1 to 2 days</td></tr><tr><td>Outside Dhaka</td><td>৳130</td><td>2 to 4 days</td></tr></table>
+      <h3>How it works</h3><p>After you order, our team calls to confirm. Your parcel is then handed to a trusted courier partner and delivered to your door. You pay in cash when it arrives. No advance payment is needed.</p>
+      <h3>Check before you pay</h3><p>You can check the product in front of the delivery person before paying.</p>`],
+    returns: ['Returns & exchange', '7-day size exchange on every order.', () => `<p class="x-lead">If the size is not right, we will swap it. Simple as that.</p>
+      <h3>Size exchange</h3><p>Contact us within 7 days of delivery. The item must be unworn, unwashed and have its tags. We send the new size and collect the old one; you only pay the delivery charge.</p>
+      <h3>Wrong or damaged item</h3><p>If we sent the wrong item or it arrived damaged, tell us within 48 hours with a photo. We replace it free of charge.</p>
+      <h3>Not eligible</h3><p>Items that were worn, washed, altered or are on final sale cannot be exchanged.</p>`],
+    refund: ['Refund policy', 'How refunds work at Rana Shop.', () => `<p>If an item is out of stock after you order, or we cannot replace a wrong or damaged item, we refund you in full.</p>
+      <h3>How you get your money</h3><p>Refunds are sent by bKash or Nagad within 3 to 7 working days after we receive the item back.</p>
+      <h3>Delivery charges</h3><p>Delivery charges are refunded only when the mistake was ours.</p>`],
+    privacy: ['Privacy policy', 'Your details stay private.', () => `<p>We collect only what we need to deliver your order: your name, mobile number and address, and your email if you join our list.</p>
+      <h3>How we use it</h3><p>To confirm and deliver your order, to contact you about it, and, if you subscribed, to send occasional news and offers.</p>
+      <h3>Sharing</h3><p>We share your name, number and address only with the courier that delivers your parcel. We never sell your data.</p>
+      <h3>Your choice</h3><p>Ask us at any time to see or delete your details, or unsubscribe from emails.</p>`],
+    terms: ['Terms of service', 'The simple rules of shopping with us.', () => `<h3>Orders</h3><p>An order is confirmed after our team calls you. We may cancel an order if a product is out of stock or the details cannot be confirmed.</p>
+      <h3>Prices</h3><p>All prices are in Bangladeshi Taka (৳) and include VAT where it applies. Delivery charges are shown before you confirm.</p>
+      <h3>Products</h3><p>We show colours as accurately as we can, but screens differ slightly.</p>
+      <h3>Exchanges and refunds</h3><p>See our <a href="#/info/returns">Returns &amp; exchange</a> and <a href="#/info/refund">Refund policy</a> pages.</p>`],
+    faq: ['FAQ', 'Answers to the questions we hear most.', () => `<div class="x-faq">${[['Do I need to pay in advance?', 'No. Every order is Cash on Delivery: you pay when the parcel reaches you.'], ['How long does delivery take?', 'Inside Dhaka 1 to 2 days, outside Dhaka 2 to 4 days.'], ['How much is delivery?', 'Inside Dhaka ৳70 (free over ৳3,000) and outside Dhaka ৳130.'], ['What if the size does not fit?', 'Contact us within 7 days and we will exchange it for another size.'], ['How do I find my size?', 'Each product page has a size chart, and our <a href="#/info/size">size guide</a> covers every category.'], ['Can I order several products at once?', 'Yes. Add them to your bag, or use the quick order form on the homepage.'], ['How do I track my order?', 'Use <a href="#/info/track">Track your order</a> with your order number, or message us on WhatsApp.']].map(([q, a]) => `<details><summary>${q}<i>+</i></summary><p>${a}</p></details>`).join('')}</div>`],
+    size: ['Size guide', 'All measurements in inches unless noted.', () => RS.CATS.filter(c => SIZE_CHART[c.slug]).map(c => `<h3>${c.name}</h3><div class="nx-tblw"><table class="x-tbl">${SIZE_CHART[c.slug].map((r, k) => `<tr>${r.map(v => k ? `<td>${v}</td>` : `<th>${v}</th>`).join('')}</tr>`).join('')}</table></div>`).join('') + '<p class="x-note">Between two sizes? Pick the larger one for a relaxed fit. You can always swap within 7 days.</p>'],
+    track: ['Track your order', 'Enter the order number from your confirmation.', () => `<form class="x-track" id="xTrack"><input name="no" placeholder="Order number, e.g. RS1001" required><input name="ph" inputmode="tel" placeholder="Mobile number used for the order" required><button class="nx-btn">Track order</button></form><div id="xTrackOut"></div>`],
+  };
+  function info(k) {
+    const pg = PAGES[k] || PAGES.about;
+    app.innerHTML = `<div class="x-ph"><div class="wrap"><div class="crumbs"><a href="#/">Home</a> / <span>${pg[0]}</span></div><h1>${pg[0]}</h1><p>${pg[1]}</p></div></div>
+      <div class="wrap x-pgb x-info"><nav class="x-side">${Object.keys(PAGES).map(x => `<a href="#/info/${x}" class="${x === k ? 'on' : ''}">${PAGES[x][0]}</a>`).join('')}</nav><article class="x-art">${pg[2]()}</article></div>`;
+    const tf = document.getElementById('xTrack');
+    if (tf) tf.onsubmit = e => { e.preventDefault(); const no = tf.no.value.trim().toUpperCase(), ph = tf.ph.value.replace(/\D/g, '').slice(-10);
+      const o = RS.orders().find(x => x.no.toUpperCase() === no && String(x.phone).replace(/\D/g, '').slice(-10) === ph), out = document.getElementById('xTrackOut');
+      if (!o) { out.innerHTML = `<p class="x-note bad">We could not find that order. Check the number, or message us on WhatsApp.</p>`; return; }
+      const steps = ['Pending', 'Confirmed', 'Shipped', 'Delivered'], at = o.status === 'Cancelled' ? -1 : Math.max(0, steps.indexOf(o.status));
+      out.innerHTML = `<div class="x-trk"><div class="x-trk-h"><b>Order ${esc(o.no)}</b><span>${new Date(o.date).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })} · ${money(o.total)}</span></div>
+        ${at < 0 ? '<p class="x-note bad">This order was cancelled.</p>' : `<ol>${steps.map((s, i) => `<li class="${i <= at ? 'on' : ''}"><i></i>${s === 'Pending' ? 'Order placed' : s}</li>`).join('')}</ol>`}
+        <ul>${(o.items || []).map(l => `<li><img src="${esc(l.img)}" alt=""><span>${esc(l.name)}<small>${esc([l.color, l.size].filter(Boolean).join(' / '))} × ${l.qty}</small></span></li>`).join('')}</ul></div>`; };
+  }
   function route() {
     const h = location.hash.replace(/^#\/?/, '').split('/');
     document.querySelector('.nav').classList.remove('open');
     document.querySelectorAll('.nav a').forEach(a => a.classList.toggle('on', a.getAttribute('href') === location.hash));
-    ({ '': landing, collection: () => listing(), search: () => listing(null, decodeURIComponent(h[1] || '')), sale: () => listing(null, '', true), shop: () => listing(), c: () => listing(h[1]), p: () => product(h[1]), cart, checkout, done: () => done(h[1]) }[h[0]] || landing)();
-    seo(h); window.scrollTo(0, 0); updateCount();
+    ({ '': landing, collection: () => listing(), search: () => listing(null, decodeURIComponent(h[1] || '')), sale: () => listing(null, '', true), shop: () => listing(), c: () => listing(h[1]), p: () => product(h[1]), cart, checkout, done: () => done(h[1]), wishlist, info: () => info(h[1]) }[h[0]] || landing)();
+    seo(h); window.scrollTo(0, 0); updateCount(); wishCount();
   }
-  window.addEventListener('hashchange', route); route();
+  window.addEventListener('hashchange', route); footerFill(); route();
 })();

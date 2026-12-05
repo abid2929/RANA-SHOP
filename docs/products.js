@@ -25,12 +25,12 @@ window.SEED=[
  },
  {
   "id": 47,
-  "name": "AirFlex Knit Runner",
-  "slug": "airflex-knit-runner",
-  "desc": "Lightweight knit runner with a cushioned sole for all-day comfort.",
+  "name": "Perforated Leather Derby",
+  "slug": "perforated-leather-derby",
+  "desc": "Polished tan leather derby with a perforated vamp. Smart enough for the office, easy for every day.",
   "price": 3690,
   "cat": "shoes",
-  "img": "img/x/p-runner.webp",
+  "img": "img/x/p-derby.webp",
   "sizes": [
    "39",
    "40",
@@ -41,8 +41,8 @@ window.SEED=[
   ],
   "colors": [
    [
-    "Charcoal",
-    "#3a3a3a"
+    "Tan",
+    "#8a4b25"
    ]
   ],
   "isNew": 1,
@@ -463,14 +463,14 @@ window.SEED=[
  },
  {
   "id": 13,
-  "name": "Leather Low-Top Sneaker",
-  "slug": "leather-low-top-sneaker",
-  "desc": "Full-grain leather upper with a cushioned rubber sole.",
+  "name": "Two-Tone Leather Sneaker",
+  "slug": "two-tone-leather-sneaker",
+  "desc": "Clean low-top in white leather with sand suede panels and a cushioned cup sole.",
   "price": 3990,
   "sale": 3490,
   "featured": 1,
   "cat": "shoes",
-  "img": "img/s13.webp",
+  "img": "img/x/p-sneaker-tt.webp",
   "sizes": [
    "39",
    "40",
@@ -481,12 +481,8 @@ window.SEED=[
   ],
   "colors": [
    [
-    "White",
-    "#f4f2ee"
-   ],
-   [
-    "Black",
-    "#1a1a1a"
+    "White / Sand",
+    "#e9e1d3"
    ]
   ]
  }
