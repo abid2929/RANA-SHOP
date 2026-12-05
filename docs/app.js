@@ -49,11 +49,11 @@
     const quality = ['Print and colour stay sharp after 60 washes', 'Premium, comfortable fabric', 'Strong stitching and lasting finish', 'Stylish, modern fit', 'Pay on delivery, 7-day size exchange'];
     const pick = {}; // key "id|size" -> qty
     const heroP = [['img/x/hero-leather.webp', 'shirts'], ['img/x/hero-street.webp', 'pants'], ['img/x/hero-tee.webp', 't-shirts'], ['img/x/hero-blazer.webp', 'shirts']].map(([img, c]) => ({ img, name: (RS.cat(c) || {}).name || 'Rana Shop', slug: null, cat: c }));
-    const newIn = ps.slice(0, 10);
+    const newIn = ps.slice(0, 10); const best = [...ps].sort((a, b) => (b.featured || 0) - (a.featured || 0) || (b.price - now(b)) - (a.price - now(a))).slice(0, 10);
     const CATIMG = { pants: 'img/x/cat-pants.webp', 't-shirts': 'img/x/cat-tees.webp' }; const catImg = c => CATIMG[c.slug] || (ps.find(x => x.cat === c.slug && x.landing) || ps.find(x => x.cat === c.slug) || {}).img || c.img;
     const minP = c => { const l = ps.filter(x => x.cat === c.slug); return l.length ? Math.min(...l.map(now)) : 0; };
     const arrow = '<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
-    const feats = [[ICO.cash, 'Cash on Delivery', 'Pay when you receive'], [ICO.van, 'Nationwide delivery', 'Dhaka 1-2 days, outside 2-4 days'], [ICO.ret, '7-day size exchange', 'Easy swap if the size is wrong'], [ICO.q, 'Premium quality', 'Hand-picked fabric and stitching']];
+    const feats = [[ICO.cash, 'Cash on Delivery', 'Pay at your door'], [ICO.van, 'Nationwide delivery', 'Dhaka 1-2 days, outside 2-4 days'], [ICO.ret, '7-day size exchange', 'Easy swap if the size is wrong'], [ICO.q, 'Premium quality', 'Hand-picked fabric and stitching']];
     app.innerHTML = `<div class="kl nx">
     <section class="x-hero">
       <div class="x-hero-imgs">${heroP.map((p, i) => `<a href="#/c/${esc(p.cat)}" class="x-hi${i}"><img src="${esc(p.img)}" alt="${esc(p.name)} - Rana Shop" ${i ? '' : 'fetchpriority="high"'} decoding="async"></a>`).join('')}</div>
@@ -72,18 +72,20 @@
     <section class="nx-sec wrap"><div class="nx-head"><div><small>NEW ARRIVALS</small><h2>This week’s picks</h2></div><a href="#/shop">View all ${arrow}</a></div>
       <div class="grid nx-grid">${newIn.map(card).join('')}</div></section>
     <section class="nx-sec x-edits x-full">${[['pants', 'THE DENIM EDIT', 'Jeans and pants for every day', '#/c/pants'], ['t-shirts', 'STREET ESSENTIALS', 'Tees and polos, new drop', '#/c/t-shirts']].map(([c, t, d, h]) => { const x = ps.filter(q => q.cat === c); const im = c === 'pants' ? 'img/x/edit-denim.webp' : 'img/x/edit-street.webp'; return `<a class="x-edit nx-rv" href="${h}"><img src="${esc(im)}" alt="${t}" loading="lazy"><span><small>${x.length} styles</small><b>${t}</b><em>${d}</em><i>Shop now ${arrow}</i></span></a>`; }).join('')}</section>
-    <section class="nx-sec"><div class="nx-promo x-full nx-rv">
-      <div class="nx-promo-txt"><small>LIMITED-TIME OFFER</small><h2>Orders over ৳3,000 get<br>free delivery in Dhaka</h2>
-        ${showTimer ? `<div class="kl-timer nx-timer"><div><b id="tD">0</b>Days</div><div><b id="tH">0</b>Hours</div><div><b id="tM">0</b>Mins</div><div><b id="tS">0</b>Secs</div></div>` : '<p>Pick your favourites now. Stock is limited.</p>'}
-        <a class="nx-btn light" href="#order" data-go>Grab the offer ${arrow}</a></div>
-      <div class="nx-promo-img">${['img/x/hero-leather.webp', 'img/x/hero-tee.webp'].map(im => `<img src="${im}" alt="Rana Shop" loading="lazy" data-zoom="${im}">`).join('')}</div></div></section>
-    <section class="nx-sec wrap"><div class="nx-feats">${feats.map(f => `<div class="nx-rv"><span>${f[0]}</span><b>${f[1]}</b><small>${f[2]}</small></div>`).join('')}</div></section>
-    <section class="nx-sec wrap nx-qual"><div class="nx-qual-img nx-rv">${['img/x/q-blazer.webp', 'img/x/hero-street.webp'].map(im => `<img src="${im}" alt="" loading="lazy" data-zoom="${im}">`).join('')}</div>
-      <div><div class="nx-head"><div><small>WHY RANA SHOP</small><h2>No compromise on quality</h2></div></div><ul class="nx-list">${quality.map(q => `<li>${ICO.ok}${q}</li>`).join('')}</ul><a class="nx-btn" href="#order" data-go>Order now ${arrow}</a></div></section>
+    <section class="nx-sec wrap"><div class="x-best-h nx-head"><div><small>BEST SELLERS</small><h2>Most loved right now</h2></div><div class="x-arrows"><button type="button" data-rail="-1" aria-label="Previous">${arrow}</button><button type="button" data-rail="1" aria-label="Next">${arrow}</button></div></div>
+      <div class="x-rail" id="xRail">${best.map(card).join('')}</div></section>
+    <section class="nx-sec"><div class="x-offer x-full nx-rv"><img src="img/x/hero-leather.webp" alt="" loading="lazy"><div class="x-offer-txt"><small>MEMBERS OF THE CITY</small><h2>Free delivery in Dhaka<br>on orders over ৳3,000</h2>${showTimer ? `<div class="kl-timer nx-timer"><div><b id="tD">0</b>Days</div><div><b id="tH">0</b>Hours</div><div><b id="tM">0</b>Mins</div><div><b id="tS">0</b>Secs</div></div>` : ''}<a class="nx-btn light" href="#/shop">Shop the collection ${arrow}</a></div></div></section>
+    <section class="nx-sec wrap"><div class="x-serv">${feats.map(f => `<div class="nx-rv">${f[0]}<span><b>${f[1]}</b><small>${f[2]}</small></span></div>`).join('')}</div></section>
+    <section class="nx-sec wrap x-std"><div class="x-std-img nx-rv"><img src="img/x/q-blazer.webp" alt="" loading="lazy" data-zoom="img/x/q-blazer.webp"></div>
+      <div class="x-std-txt"><small>THE RANA STANDARD</small><h2>Made to be worn,<br>washed and worn again.</h2>
+        <ol>${[['Fabric first', 'Every fabric is hand-picked and tested for feel, weight and colour before it reaches you.'], ['Built to last', 'Reinforced stitching and clean finishing, so prints and seams hold up wash after wash.'], ['Fit you can trust', 'Measured size charts and a 7-day size exchange if it does not fit just right.']].map(([t, d], i) => `<li class="nx-rv"><em>0${i + 1}</em><b>${t}</b><span>${d}</span></li>`).join('')}</ol>
+        <a class="nx-btn" href="#/shop">Explore the collection ${arrow}</a></div></section>
+    <section class="nx-sec x-look"><div class="wrap nx-head"><div><small>#RANASTYLE</small><h2>Styled by Rana</h2></div><a href="#/shop">Shop the looks ${arrow}</a></div>
+      <div class="x-look-grid x-full">${['img/x/hero-street.webp', 'img/x/edit-street.webp', 'img/x/cat-tees.webp', 'img/x/hero-blazer.webp', 'img/x/cat-pants.webp'].map((im, i) => `<a href="#/shop" class="nx-rv"><img src="${im}" alt="Rana Shop look ${i + 1}" loading="lazy"><span>Shop the look</span></a>`).join('')}</div></section>
     ${reviews.length ? `<section class="nx-sec wrap"><div class="nx-head"><div><small>REVIEWS</small><h2>What customers say</h2></div></div><div class="kl-revs nx-revs">${reviews.map(r => `<div class="nx-rv"><div class="stars">★★★★★</div><p>“${esc(r[1])}”</p><div class="who"><span>${esc((r[0] || 'C')[0])}</span><b>${esc(r[0] || 'Customer')}</b><small>${esc(r[2])}</small></div></div>`).join('')}</div></section>` : ''}
-    ${charts.length ? `<section class="nx-sec wrap kl-chart nx-chart"><div class="nx-head"><div><small>SIZE GUIDE</small><h2>Find your size</h2></div></div><p class="muted">All measurements in inches</p>
+    ${charts.length ? `<section class="nx-sec wrap kl-chart nx-chart"><details class="x-size"><summary><span><small>SIZE GUIDE</small><b>Find your size</b></span><i>+</i></summary><p class="muted">All measurements in inches</p>
       <div class="kl-tabs">${charts.map((c, i) => `<button type="button" class="${i ? '' : 'on'}" data-tab="${c.slug}">${c.name}</button>`).join('')}</div>
-      <div class="nx-tblw">${charts.map((c, i) => `<table class="kl-tbl" data-t="${c.slug}" ${i ? 'hidden' : ''}>${SIZE_CHART[c.slug].map((r, k) => `<tr>${r.map(v => k ? `<td>${v}</td>` : `<th>${v}</th>`).join('')}</tr>`).join('')}</table>`).join('')}</div></section>` : ''}
+      <div class="nx-tblw">${charts.map((c, i) => `<table class="kl-tbl" data-t="${c.slug}" ${i ? 'hidden' : ''}>${SIZE_CHART[c.slug].map((r, k) => `<tr>${r.map(v => k ? `<td>${v}</td>` : `<th>${v}</th>`).join('')}</tr>`).join('')}</table>`).join('')}</div></details></section>` : ''}
     <section class="kl-sec nx-order" id="order"><div class="wrap"><div class="nx-head"><div><small>QUICK ORDER</small><h2>Pick your products and sizes, then fill in the form</h2></div></div><p class="kl-how">Tap a product photo or size to add it to your order. You can order several products at once.</p>
       <form class="kl-form" id="klForm" novalidate>
         <div class="kl-prods">${ps.map(p => { const so = p.soldOut || []; return `<div class="kl-pc" data-id="${p.id}"><div class="im"><img src="${esc(p.img)}" alt="" loading="lazy">${p.sale && p.sale < p.price ? `<em>-${Math.round((1 - p.sale / p.price) * 100)}%</em>` : ''}</div>
@@ -113,6 +115,7 @@
     const lb = document.getElementById('klLb');
     app.querySelectorAll('[data-zoom]').forEach(el => el.onclick = () => { lb.querySelector('img').src = el.dataset.zoom; lb.hidden = false; });
     lb.onclick = () => { lb.hidden = true; };
+    app.querySelectorAll('[data-rail]').forEach(b => b.onclick = () => { const r = document.getElementById('xRail'); r.scrollBy({ left: +b.dataset.rail * r.clientWidth * 0.8, behavior: 'smooth' }); });
     app.querySelectorAll('[data-go]').forEach(a => a.onclick = e => { e.preventDefault(); document.getElementById('order').scrollIntoView({ behavior: 'smooth' }); });
     app.querySelectorAll('.kl-tabs button').forEach(b => b.onclick = () => { app.querySelectorAll('.kl-tabs button').forEach(x => x.classList.toggle('on', x === b)); app.querySelectorAll('.kl-tbl').forEach(t => t.hidden = t.dataset.t !== b.dataset.tab); });
     if (showTimer) { const tick = () => { let s = Math.max(0, Math.floor((end - new Date()) / 1000)); const el = id => document.getElementById(id); if (!el('tS')) return clearInterval(tm);
