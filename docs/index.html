@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0">
-<script>/* always show the newest design: reload once if the server has a newer version */(function(){var V="1796474663";try{fetch("version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=(t||"").trim();if(t&&t!==V&&sessionStorage.getItem("rs_rl")!==t){sessionStorage.setItem("rs_rl",t);location.replace(location.pathname+"?v="+t+location.hash)}}).catch(function(){})}catch(e){}if(navigator.serviceWorker&&navigator.serviceWorker.getRegistrations){navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){r.unregister()})})}})();</script>
+<script>/* always show the newest design: reload once if the server has a newer version */(function(){var V="1796475752";try{fetch("version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=(t||"").trim();if(t&&t!==V&&sessionStorage.getItem("rs_rl")!==t){sessionStorage.setItem("rs_rl",t);location.replace(location.pathname+"?v="+t+location.hash)}}).catch(function(){})}catch(e){}if(navigator.serviceWorker&&navigator.serviceWorker.getRegistrations){navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){r.unregister()})})}})();</script>
 <title>Rana Shop | Premium Menswear in Bangladesh: Shirts, Pants, T-Shirts, Shoes</title>
 <meta name="description" content="Rana Shop: premium menswear in Bangladesh. Shirts, pants, t-shirts and shoes with Cash on Delivery all over Bangladesh. প্রিমিয়াম শার্ট, প্যান্ট, টি-শার্ট ও জুতা, ক্যাশ অন ডেলিভারি।">
 <meta name="robots" content="index, follow, max-image-preview:large">
@@ -27,21 +27,20 @@
 <link rel="icon" href="img/favicon.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Sora:wght@500;600;700;800&family=Jost:wght@300;400;500;600&family=Anek+Bangla:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=1796474663">
+<link rel="stylesheet" href="style.css?v=1796475752">
 </head>
 <body>
 <div class="topbar">ঢাকায় ৳৩,০০০+ অর্ডারে ফ্রি ডেলিভারি<span class="tb2"> · সারা বাংলাদেশে ক্যাশ অন ডেলিভারি</span></div>
-<header class="hdr">
-  <div class="wrap hdr-in">
-    <a class="burger" href="#" onclick="document.querySelector('.nav').classList.toggle('open');return false" aria-label="Menu"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 7h16M4 12h16M4 17h16"/></svg></a>
+<header class="hdr x-hdr">
+  <div class="wrap x-hdr1">
     <a class="logo" href="#/"><img class="mark-img" src="img/logo-mark.png" alt="Rana Shop logo"><span>RANA SHOP</span></a>
-    <nav class="nav">
-      <a href="#/">Home</a><a href="#/shop">Shop</a><a href="#/c/shirts">Shirts</a><a href="#/c/pants">Pants</a><a href="#/c/t-shirts">T-Shirts</a><a href="#/c/shoes">Shoes</a>
-    </nav>
+    <form class="x-search" id="xSearch" role="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input name="q" type="search" placeholder="শার্ট, জিন্স, টি-শার্ট খুঁজুন..." aria-label="Search"></form>
     <div class="icons">
-      <a href="#/cart" title="Cart"><svg viewBox="0 0 24 24"><path d="M6.3 7h11.4a1 1 0 0 1 1 1.1l-1.1 11a1 1 0 0 1-1 .9H7.4a1 1 0 0 1-1-.9L5.3 8.1A1 1 0 0 1 6.3 7z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg><span class="badge" id="cartCount">0</span></a>
+      <a href="#/shop" class="x-ic" title="Shop"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg><small>Shop</small></a>
+      <a href="#/cart" class="x-ic" title="Cart"><svg viewBox="0 0 24 24"><path d="M6.3 7h11.4a1 1 0 0 1 1 1.1l-1.1 11a1 1 0 0 1-1 .9H7.4a1 1 0 0 1-1-.9L5.3 8.1A1 1 0 0 1 6.3 7z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg><span class="badge" id="cartCount">0</span><small>Cart</small></a>
     </div>
   </div>
+  <nav class="nav x-nav"><div class="wrap"><a href="#/">Home</a><a href="#/shop">New In</a><a href="#/c/shirts">Shirts</a><a href="#/c/pants">Pants</a><a href="#/c/t-shirts">T-Shirts</a><a href="#/c/shoes">Shoes</a><a href="#/sale" class="x-sale">Sale</a></div></nav>
 </header>
 <main id="app"><noscript><div class="wrap" style="padding:40px 24px"><h1>Rana Shop: Premium Menswear in Bangladesh</h1><p>Shirts, pants, t-shirts and shoes with Cash on Delivery all over Bangladesh. Please turn on JavaScript to order.</p></div></noscript></main>
 <footer class="ft nx-ft">
@@ -59,8 +58,9 @@
 </footer>
 <div class="toast" id="toast"></div>
 <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4.4.1/dist/email.min.js"></script>
-<script src="products.js?v=1796474663"></script>
-<script src="data.js?v=1796474663"></script>
-<script src="app.js?v=1796474663"></script>
+<script src="products.js?v=1796475752"></script>
+<script src="data.js?v=1796475752"></script>
+<script>document.addEventListener("submit",function(e){if(e.target.id==="xSearch"){e.preventDefault();var q=e.target.q.value.trim();location.hash=q?"#/search/"+encodeURIComponent(q):"#/shop"}});</script>
+<script src="app.js?v=1796475752"></script>
 </body>
 </html>

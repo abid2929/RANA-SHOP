@@ -48,38 +48,38 @@
     const charts = RS.CATS.filter(c => SIZE_CHART[c.slug] && ps.some(p => p.cat === c.slug));
     const quality = ['৬০ বার ধোয়ার পরও প্রিন্ট ও রং অক্ষত থাকে', 'প্রিমিয়াম কোয়ালিটি ফেব্রিক, আরামদায়ক', 'মজবুত সেলাই ও টেকসই ফিনিশিং', 'স্টাইলিশ ও ট্রেন্ডি ফিটিং', 'হাতে পেয়ে টাকা দিন, ৭ দিনে সাইজ বদল'];
     const pick = {}; // key "id|size" -> qty
-    const heroP = [tiles[0], tiles[1], tiles[3] || tiles[2]].filter(Boolean);
-    const newIn = ps.slice(0, 8);
+    const heroP = [tiles[0], tiles[3], tiles[1], tiles[2]].filter(Boolean);
+    const newIn = ps.slice(0, 10);
     const catImg = c => (ps.find(x => x.cat === c.slug && x.landing) || ps.find(x => x.cat === c.slug) || {}).img || c.img;
     const minP = c => { const l = ps.filter(x => x.cat === c.slug); return l.length ? Math.min(...l.map(now)) : 0; };
     const arrow = '<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
     const feats = [[ICO.cash, 'ক্যাশ অন ডেলিভারি', 'পণ্য হাতে পেয়ে টাকা দিন'], [ICO.van, 'সারা দেশে ডেলিভারি', 'ঢাকায় ১-২ দিন, বাইরে ২-৪ দিন'], [ICO.ret, '৭ দিনে সাইজ বদল', 'মাপ না মিললে সহজে বদলান'], [ICO.q, 'প্রিমিয়াম কোয়ালিটি', 'বাছাই করা ফেব্রিক ও সেলাই']];
     app.innerHTML = `<div class="kl nx">
-    <section class="nx-hero"><div class="wrap nx-hero-in">
-      <div class="nx-hero-txt">
-        <span class="nx-pill"><i></i>নতুন কালেকশন ২০২৭</span>
-        <h1>প্রতিদিনের স্টাইল,<br><em>নতুন করে।</em></h1>
-        <p class="en">Everyday menswear, made sharp.</p>
-        <p>শার্ট, প্যান্ট, টি-শার্ট আর জুতা। প্রিমিয়াম কোয়ালিটি, সঠিক দাম, আর পণ্য হাতে পেয়ে টাকা দেওয়ার সুবিধা।</p>
-        <div class="nx-cta"><a class="nx-btn" href="#order" data-go>এখনই অর্ডার করুন ${arrow}</a><a class="nx-btn ghost" href="#/shop">সব প্রোডাক্ট</a></div>
-        <ul class="nx-trust"><li><b>COD</b>সারা বাংলাদেশে</li><li><b>৭ দিন</b>সাইজ বদল</li><li><b>${ps.length}+</b>স্টাইল</li></ul>
+    <section class="x-hero">
+      <div class="x-hero-imgs">${heroP.map((p, i) => `<a href="#/p/${esc(p.slug)}" class="x-hi${i}"><img src="${esc(p.img)}" alt="${esc(p.name)} - Rana Shop" ${i ? '' : 'fetchpriority="high"'} decoding="async"></a>`).join('')}</div>
+      <div class="x-hero-shade"></div>
+      <div class="x-hero-txt">
+        <span class="x-kicker">NEW SEASON · 2027 COLLECTION</span>
+        <h1><span>RANA</span><span>SHOP</span></h1>
+        <p>প্রতিদিনের স্টাইল, নতুন করে। শার্ট, প্যান্ট, টি-শার্ট আর জুতা, পণ্য হাতে পেয়ে টাকা দিন।</p>
+        <div class="x-cta"><a class="nx-btn light" href="#order" data-go>এখনই অর্ডার করুন ${arrow}</a><a class="nx-btn line" href="#/shop">Shop collection</a></div>
       </div>
-      <div class="nx-hero-art">${heroP.map((p, i) => `<a class="nx-h${i}" href="#/p/${esc(p.slug)}"><img src="${esc(p.img)}" alt="${esc(p.name)} - Rana Shop" ${i ? 'loading="lazy"' : 'fetchpriority="high"'} decoding="async"></a>`).join('')}
-        ${heroP[0] ? `<a class="nx-chip" href="#/p/${esc(heroP[0].slug)}"><img src="${esc(heroP[0].img)}" alt=""><span><small>${esc((RS.cat(heroP[0].cat) || {}).name || '')}</small><b>${esc(heroP[0].name)}</b><em>${money(now(heroP[0]))}</em></span></a>` : ''}
-      </div></div></section>
+      <div class="x-hero-foot"><span>Cash on Delivery</span><span>7-day exchange</span><span>Nationwide delivery</span></div>
+    </section>
     <div class="nx-marq" aria-hidden="true"><div>${Array(2).fill('<span>SHIRTS</span><i>✦</i><span>PANTS</span><i>✦</i><span>T-SHIRTS</span><i>✦</i><span>SHOES</span><i>✦</i><span>ক্যাশ অন ডেলিভারি</span><i>✦</i><span>৭ দিনে সাইজ বদল</span><i>✦</i>').join('')}</div></div>
-    <section class="nx-sec wrap"><div class="nx-head"><div><small>ক্যাটাগরি</small><h2>কী খুঁজছেন?</h2></div><a href="#/shop">সব দেখুন ${arrow}</a></div>
-      <div class="nx-cats">${RS.CATS.map(c => `<a class="nx-rv" href="#/c/${c.slug}"><img src="${esc(catImg(c))}" alt="${esc(c.name)}" loading="lazy"><span><b>${esc(c.name)}</b>${minP(c) ? `<small>${money(minP(c))} থেকে শুরু</small>` : ''}</span><i>${arrow}</i></a>`).join('')}</div></section>
-    <section class="nx-sec wrap"><div class="nx-head"><div><small>নতুন এসেছে</small><h2>এই সপ্তাহের পছন্দ</h2></div><a href="#/shop">সব দেখুন ${arrow}</a></div>
+    <section class="nx-sec"><div class="nx-head wrap"><div><small>SHOP BY CATEGORY</small><h2>কী খুঁজছেন?</h2></div><a href="#/shop">সব দেখুন ${arrow}</a></div>
+      <div class="nx-cats x-full">${RS.CATS.map(c => `<a class="nx-rv" href="#/c/${c.slug}"><img src="${esc(catImg(c))}" alt="${esc(c.name)}" loading="lazy"><span><b>${esc(c.name)}</b>${minP(c) ? `<small>${money(minP(c))} থেকে শুরু</small>` : ''}</span><i>${arrow}</i></a>`).join('')}</div></section>
+    <section class="nx-sec wrap"><div class="nx-head"><div><small>NEW ARRIVALS</small><h2>এই সপ্তাহের পছন্দ</h2></div><a href="#/shop">সব দেখুন ${arrow}</a></div>
       <div class="grid nx-grid">${newIn.map(card).join('')}</div></section>
-    <section class="nx-sec wrap"><div class="nx-promo nx-rv">
+    <section class="nx-sec x-edits x-full">${[['pants', 'THE DENIM EDIT', 'জিন্স ও প্যান্ট, প্রতিদিনের জন্য', '#/c/pants'], ['t-shirts', 'STREET ESSENTIALS', 'টি-শার্ট আর পোলো, নতুন ড্রপ', '#/c/t-shirts']].map(([c, t, d, h]) => { const x = ps.filter(q => q.cat === c); const im = (x.find(q => /jean|cargo/i.test(q.slug)) && c === 'pants' ? x.find(q => /jean|cargo/i.test(q.slug)) : (x[1] || x[0] || ps[0])).img; return `<a class="x-edit nx-rv" href="${h}"><img src="${esc(im)}" alt="${t}" loading="lazy"><span><small>${x.length} styles</small><b>${t}</b><em>${d}</em><i>Shop now ${arrow}</i></span></a>`; }).join('')}</section>
+    <section class="nx-sec"><div class="nx-promo x-full nx-rv">
       <div class="nx-promo-txt"><small>সীমিত সময়ের অফার</small><h2>৳৩,০০০+ অর্ডারে<br>ঢাকায় ফ্রি ডেলিভারি</h2>
         ${showTimer ? `<div class="kl-timer nx-timer"><div><b id="tD">0</b>দিন</div><div><b id="tH">0</b>ঘন্টা</div><div><b id="tM">0</b>মিনিট</div><div><b id="tS">0</b>সেকেন্ড</div></div>` : '<p>প্রিয় স্টাইলগুলো এখনই বেছে নিন, স্টক সীমিত।</p>'}
         <a class="nx-btn light" href="#order" data-go>অফার নিন ${arrow}</a></div>
       <div class="nx-promo-img">${crops.slice(0, 2).map(([p]) => `<img src="${esc(p.img)}" alt="${esc(p.name)}" loading="lazy" data-zoom="${esc(p.img)}">`).join('')}</div></div></section>
     <section class="nx-sec wrap"><div class="nx-feats">${feats.map(f => `<div class="nx-rv"><span>${f[0]}</span><b>${f[1]}</b><small>${f[2]}</small></div>`).join('')}</div></section>
     <section class="nx-sec wrap nx-qual"><div class="nx-qual-img nx-rv">${tiles.slice(0, 2).map(p => `<img src="${esc(p.img)}" alt="" loading="lazy" data-zoom="${esc(p.img)}">`).join('')}</div>
-      <div><div class="nx-head"><div><small>কেন Rana Shop</small><h2>গুণমানে কোনো আপস নেই</h2></div></div><ul class="nx-list">${quality.map(q => `<li>${ICO.ok}${q}</li>`).join('')}</ul><a class="nx-btn" href="#order" data-go>অর্ডার করুন ${arrow}</a></div></section>
+      <div><div class="nx-head"><div><small>WHY RANA SHOP</small><h2>গুণমানে কোনো আপস নেই</h2></div></div><ul class="nx-list">${quality.map(q => `<li>${ICO.ok}${q}</li>`).join('')}</ul><a class="nx-btn" href="#order" data-go>অর্ডার করুন ${arrow}</a></div></section>
     ${reviews.length ? `<section class="nx-sec wrap"><div class="nx-head"><div><small>রিভিউ</small><h2>কাস্টমাররা যা বলছেন</h2></div></div><div class="kl-revs nx-revs">${reviews.map(r => `<div class="nx-rv"><div class="stars">★★★★★</div><p>“${esc(r[1])}”</p><div class="who"><span>${esc((r[0] || 'C')[0])}</span><b>${esc(r[0] || 'Customer')}</b><small>${esc(r[2])}</small></div></div>`).join('')}</div></section>` : ''}
     ${charts.length ? `<section class="nx-sec wrap kl-chart nx-chart"><div class="nx-head"><div><small>সাইজ গাইড</small><h2>সঠিক সাইজ বেছে নিন</h2></div></div><p class="muted">মাপ ইঞ্চিতে দেওয়া হয়েছে</p>
       <div class="kl-tabs">${charts.map((c, i) => `<button type="button" class="${i ? '' : 'on'}" data-tab="${c.slug}">${c.name}</button>`).join('')}</div>
@@ -178,10 +178,11 @@
       <div class="social"><a href="#" aria-label="Facebook">f</a><a href="#" aria-label="Instagram">◎</a><a href="#" aria-label="TikTok">♪</a><a href="#" aria-label="YouTube">▶</a></div></section>`;
     document.getElementById('newsF').onsubmit = e => { e.preventDefault(); const l = RS.ls.get('rs_news', []); l.push(e.target[0].value); RS.ls.set('rs_news', l); e.target.reset(); toast('Thanks for subscribing!'); };
   }
-  function listing(slug) {
+  function listing(slug, q, saleOnly) {
     const c = slug ? RS.cat(slug) : null;
-    const ps = visible().filter(p => !slug || p.cat === slug);
-    app.innerHTML = `<div class="page-head"><div class="wrap"><h1>${c ? c.name : 'All products'}</h1><p>${ps.length} products</p></div></div>
+    const ql = (q || '').toLowerCase().trim();
+    const ps = visible().filter(p => (!slug || p.cat === slug) && (!saleOnly || (p.sale && p.sale < p.price)) && (!ql || (p.name + ' ' + p.cat + ' ' + (p.desc || '')).toLowerCase().includes(ql)));
+    app.innerHTML = `<div class="page-head"><div class="wrap"><h1>${c ? c.name : saleOnly ? 'Sale' : ql ? 'Search: ' + esc(q) : 'All products'}</h1><p>${ps.length} products</p></div></div>
       <div class="wrap"><div class="filters"><a href="#/shop" class="${!slug ? 'on' : ''}">All</a>${RS.CATS.map(x => `<a href="#/c/${x.slug}" class="${x.slug === slug ? 'on' : ''}">${x.name}</a>`).join('')}</div>
       ${ps.length ? `<div class="grid" style="margin-bottom:80px">${ps.map(card).join('')}</div>` : '<p class="empty">No products here yet.</p>'}</div>`;
   }
@@ -422,7 +423,7 @@
     const h = location.hash.replace(/^#\/?/, '').split('/');
     document.querySelector('.nav').classList.remove('open');
     document.querySelectorAll('.nav a').forEach(a => a.classList.toggle('on', a.getAttribute('href') === location.hash));
-    ({ '': landing, collection: () => listing(), shop: () => listing(), c: () => listing(h[1]), p: () => product(h[1]), cart, checkout, done: () => done(h[1]) }[h[0]] || landing)();
+    ({ '': landing, collection: () => listing(), search: () => listing(null, decodeURIComponent(h[1] || '')), sale: () => listing(null, '', true), shop: () => listing(), c: () => listing(h[1]), p: () => product(h[1]), cart, checkout, done: () => done(h[1]) }[h[0]] || landing)();
     seo(h); window.scrollTo(0, 0); updateCount();
   }
   window.addEventListener('hashchange', route); route();
