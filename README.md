@@ -24,5 +24,5 @@ Home page, categories, search, product page with size/colour picker, cart, check
 
 ## Live demo (GitHub Pages)
 A static demo is in `docs/` (no PHP needed). Products and orders added there are saved only in that browser.
-- Website: https://boostnixmedia-hash.github.io/RANA-SHOP/
-- Admin: https://boostnixmedia-hash.github.io/RANA-SHOP/admin/ (demo login: admin@ranashop.com / admin123)
+- Website: https://abid2929.github.io/RANA-SHOP/
+- Admin: https://abid2929.github.io/RANA-SHOP/admin/ (demo login: admin@ranashop.com / admin123)
